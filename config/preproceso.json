@@ -1,0 +1,20 @@
+{
+  "descripcion": "Preprocesamiento común de HRF para ML clásico y Deep Learning (Act. 1). Orden: canal -> submuestreo -> normalización en el FOV -> relleno fuera del FOV. Evidencia en resultados/act1/.",
+  "parametros": {
+    "canal": "verde",
+    "factor": 2,
+    "umbral_gt": 0.5,
+    "percentiles": [1.0, 99.0],
+    "relleno_fuera_fov": "vecino_mas_cercano",
+    "erosion_fov_muestreo_px": 3
+  },
+  "justificacion": {
+    "canal": "Mayor contraste vaso/fondo local: CNR 0,72 ± 0,16 (verde) vs 0,42 (gris), 0,10 (azul), 0,09 (rojo); el verde es el máximo en las 45 imágenes (contraste_canales.csv).",
+    "factor": "A ×2 se conserva el 98,4 % (peor imagen 93,4 %) del esqueleto de los vasos de ≤3 px nativos y el 99,0 % de la longitud total; a ×3 se pierde un tercio de los vasos finos (66,6 %, peor 43,9 %) y la red se fragmenta (mediana ×31 componentes vs ×1,9). Resolución de trabajo 1752 × 1168 px (submuestreo.csv).",
+    "umbral_gt": "Fracción de área ≥ 0,5. A ×2 la fracción sólo toma valores 0, ¼, ½, ¾ y 1, por lo que 0,3 y 0,5 dan la misma máscara.",
+    "percentiles": "Normalización robusta por imagen dentro del FOV: iguala ganancia e iluminación global entre retinas sin que el disco óptico o píxeles saturados fijen la escala.",
+    "relleno_fuera_fov": "Evita que Gauss, gradiente, LoG o Gabor respondan al borde negro del campo de visión.",
+    "erosion_fov_muestreo_px": "Sólo para muestrear píxeles de entrenamiento lejos del borde del campo (a revisar en Act. 3). Las métricas usan el FOV sin erosionar."
+  },
+  "opcionales_a_validar": "Corrección de fondo (kernel gaussiano grande, resta) y CLAHE no se aplican en la caché: se comparan en validación en la Act. 3."
+}

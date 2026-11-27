@@ -65,7 +65,7 @@ enfoques lo llaman.
 | Unidad de split | **Imagen** (siempre) | **Imagen** |
 | X | Stack de feature maps por píxel (ML) / parche de imagen (DL) | Vector de descriptores por imagen (ML) / imagen o parches (DL) |
 | y | Gold standard HRF dentro del FOV | Sufijo del archivo: `_h`, `_g`, `_dr` |
-| Desbalance | Fuerte (~10 % vaso, **[verificar]**) | Ninguno (15/15/15) |
+| Desbalance | Fuerte: 9,7 % de vaso, ~1:9,6 (medido en Act. 1) | Ninguno (15/15/15) |
 | Métricas | Dice, IoU, Se, Sp por imagen dentro del FOV; media ± desvío; por grupo | Matriz de confusión, Se, Sp, precisión, F1 por clase |
 
 ### 1.2 Representación común de la imagen (Act. 1, la usan todos)
@@ -76,7 +76,7 @@ Orden fijo y justificado:
    y gris usando el gold standard. Relación con el pool del TP1: el pool es gris; la normalización
    del paso 4 reduce esa diferencia, y en Act. 8 se discute como cambio de dominio.
 2. **Submuestreo ×f** con anti-aliasing (promedio por área). **Provisorio f = 2** → 1752×1168 px.
-   **[verificar]** con el análisis de calibre del §2.1.
+   **Confirmado ×2** en la Act. 1 (ver `resultados/act1/resumen.md`).
    - Gold standard: fracción de área ≥ 0,5 tras submuestrear.
    - FOV: vecino más cercano + **erosión de unos px** (el borde del FOV produce respuestas fuertes en
      todos los filtros y no es vaso).
@@ -368,7 +368,7 @@ multiplican por ~2 **[verificar escala]**.
 | A | Tamaño del test | **9 imágenes (3 por grupo)** — fijado en `config/splits.json` |
 | B | Disco óptico y fóvea | **Disco: archivo oficial de HRF** (`optic_disk_centers.xls`, dos expertos, centro + diámetro). 02_g y 02_dr tienen discrepancia entre expertos (error de tipeo) → revisar en napari. **Fóvea: marcado manual** en napari (no viene en HRF) |
 | C | Fuente de HRF | **FAU oficial** (`all.zip`, 73 MB, CC-BY 4.0) |
-| D | Factor de submuestreo | f = 2 provisorio, se confirma con el análisis de calibre |
+| D | Factor de submuestreo | **×2 (1752 × 1168)**: conserva el 98,4 % de los vasos ≤ 3 px; ×3 pierde un tercio y fragmenta la red. Canal verde (CNR 0,72 vs 0,42 del gris). `config/preproceso.json` |
 | E | Repo compartido | Repo git local inicializado; falta crear el remoto en GitHub |
 | F | Radiomics | **pyradiomics descartado** (binarios sólo hasta Python 3.9). GLCM propia en `tp2/radiomics.py`, verificada contra los 157 valores del TP2 (error < 1e-12). GLRLM/GLSZM/GLDM/NGTDM = NaN |
 | G | Solapas | **Por función, no por TP** (pedido del profesor): Datos · Calidad · Preproceso · Descriptores · Segmentar · Clasificar · Resultados, con secciones plegables. Las herramientas del TP1 y TP2 se reparten entre ellas; ML y DL de una misma tarea comparten solapa. Cada herramienta nueva reemplaza un `pendiente(...)` en `src/tp3/ui/ventana.py` |
@@ -387,3 +387,16 @@ multiplican por ~2 **[verificar escala]**.
   - test: 01_g, 03_dr, 07_dr, 07_h, 08_h, 09_g, 10_dr, 10_h, 14_g
   - validación de segmentación (fold 0): 02_dr, 04_dr, 04_g, 04_h, 06_h, 07_g, 14_h, 15_dr
   - 28 de entrenamiento; folds 1–4 y subconjuntos 3 ⊂ 6 ⊂ 10 en el archivo.
+
+## 8. Act. 1 cerrada (2026-11-27)
+
+- `config/preproceso.json`: verde → ×2 (área) → percentiles 1–99 en el FOV → relleno fuera del FOV.
+  Corrección de fondo y CLAHE quedan como opciones a comparar en validación (Act. 3).
+- Imágenes preprocesadas: `pixi run preprocesar` → `data/procesado/f2/` (no versionado; hash de
+  configuración `df3d045be95d`). Acceso: `tp3.preproceso.cargar_preprocesada(id)` →
+  dict(img, gt, fov, rgb). **Es la entrada común de ML y DL.**
+- Desbalance a ×2: sanos 11,6 %, glaucoma 8,8 %, RD 8,8 %; train/val/test 9,8 / 9,4 / 9,9 %.
+- **Para la Act. 4:** los sanos casi no tienen vasos de ≤ 3 px anotados (1,4 % vs ~20 %) y su calibre
+  mediano es mayor (8,6 vs ~6 px): la mayor densidad vascular de los sanos puede ser en parte estilo
+  de anotación. Comparar descriptores sobre gold standard vs segmentación predicha y discutirlo.
+- Pendiente de la Act. 1 que depende de la fóvea: escala del pool respecto de HRF (disco–fóvea).

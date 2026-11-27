@@ -90,6 +90,10 @@ def crear_ventana(show=True):
     descriptores = HerramientaDescriptores(viewer, rutas.RESULTADOS_DESCRIPTORES, informar)
     segmentacion = HerramientaSegmentacion(viewer, informar)
 
+    from tp3.ui.base_hrf import SeccionBaseHRF
+
+    base_hrf = SeccionBaseHRF(viewer, informar)
+
     def _cargar_pool():
         try:
             n = cargar_pool(viewer, rutas.POOL)
@@ -101,7 +105,7 @@ def crear_ventana(show=True):
     solapas.setUsesScrollButtons(True)
     paginas = [
         ("Datos", "Datos y regiones", [
-            ("Base HRF", pendiente("carga de imágenes, gold standard y FOV como capas; desbalance por imagen y grupo (Act. 1).")),
+            ("Base HRF", base_hrf.widget),
             ("Pool de retinas (conjunto externo)", _boton("Cargar las 13 retinas de los TPs anteriores", _cargar_pool)),
             ("ROIs de medición", s["rois"]),
         ]),
@@ -150,5 +154,5 @@ def crear_ventana(show=True):
     pre.informe.native.setMaximumHeight(220)
     viewer.window.add_dock_widget(pre.informe.native, area="bottom", name="Informe")
     # Referencias a las herramientas: mantienen vivos los métodos conectados a sus botones.
-    viewer.window._herramientas_tp3 = dict(descriptores=descriptores, segmentacion=segmentacion)
+    viewer.window._herramientas_tp3 = dict(descriptores=descriptores, segmentacion=segmentacion, base_hrf=base_hrf)
     return viewer, solapas

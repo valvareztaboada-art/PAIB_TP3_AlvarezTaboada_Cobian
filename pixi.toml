@@ -13,6 +13,9 @@ widget = "python widget_tp3.py"
 check-tp3 = "python scripts/check_entorno.py"
 manifest = "python scripts/01_manifest.py"
 splits = "python scripts/02_splits.py"
+act1-analisis = "python scripts/03_act1_analisis.py"
+preprocesar = "python scripts/04_preprocesar.py"
+act1-figuras = "python scripts/05_act1_figuras.py"
 test = "python -m pytest tests -q"
 
 # Chequeos principales para clase

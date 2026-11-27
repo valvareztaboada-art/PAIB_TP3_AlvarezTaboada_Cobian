@@ -42,9 +42,21 @@ pixi install
 pixi run check-tp3     # verifica el entorno y los módulos del proyecto
 pixi run manifest      # verifica las 45 imágenes y escribe data/manifest.csv
 pixi run splits        # escribe config/splits.json (semilla 42)
+pixi run act1-analisis # contraste por canal, calibre y efecto del submuestreo -> resultados/act1/
+pixi run preprocesar   # imágenes preprocesadas según config/preproceso.json -> data/procesado/
+pixi run act1-figuras  # figuras de la Act. 1 -> resultados/act1/
 pixi run test
 pixi run widget        # abre napari con el widget del TP3
 ```
+
+`data/procesado/` no se versiona: `pixi run preprocesar` la regenera idéntica a partir de HRF y de
+`config/preproceso.json`, y los modelos verifican que la caché corresponda a esa configuración.
+
+## Preprocesamiento (Act. 1)
+
+Las decisiones y los números que las justifican están en
+[`resultados/act1/resumen.md`](resultados/act1/resumen.md); los parámetros vigentes, en
+`config/preproceso.json`.
 
 ## Widget
 
