@@ -1,0 +1,29 @@
+{
+ "imagen": "04_h",
+ "modelo": "Random Forest (trazos)",
+ "archivo_modelo": "ml_seg_trazos_rf",
+ "postproceso": {
+  "umbral": 0.952,
+  "apertura": 0,
+  "cierre": 1,
+  "min_objeto": 100
+ },
+ "metricas": {
+  "dice": 0.5686854977546615,
+  "iou": 0.3973169396820548,
+  "sensibilidad": 0.462973674453096,
+  "especificidad": 0.9780951725629355,
+  "precision": 0.7369564190943859,
+  "accuracy": 0.9178048187751701,
+  "tp": 93648,
+  "fp": 33426,
+  "fn": 108627,
+  "tn": 1492539,
+  "n_pixeles_fov": 1728240
+ },
+ "colores_tp_fp_fn": {
+  "TP": "#1baf7a",
+  "FP": "#eb6834",
+  "FN": "#2a78d6"
+ }
+}

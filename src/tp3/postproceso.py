@@ -97,12 +97,15 @@ def elegir_umbral(probs, gts, fovs):
     return float(mejor["umbral"]), curva
 
 
-def elegir_limpieza(probs, gts, fovs, umbral, aperturas=(0, 1), cierres=(0, 1), min_objetos=(0, 10, 30, 50),
-                    tolerancia=1e-3):
+def elegir_limpieza(probs, gts, fovs, umbral, aperturas=(0, 1), cierres=(0, 1),
+                    min_objetos=(0, 10, 30, 50, 100, 200, 400), tolerancia=1e-3):
     """Grilla de limpieza morfológica con el umbral ya fijado; maximiza el Dice medio.
 
     Devuelve (mejores parámetros, DataFrame con todas las combinaciones). Entre las
-    combinaciones a menos de `tolerancia` del mejor Dice se elige la más simple.
+    combinaciones a menos de `tolerancia` del mejor Dice se elige la más simple
+    (menos operaciones) y, a igualdad, la menos agresiva (parámetros más chicos):
+    un objeto mínimo grande borra también fragmentos aislados de vasos finos
+    verdaderos, algo que el Dice casi no penaliza pero la estructura sí.
     """
     import pandas as pd
 
@@ -116,5 +119,5 @@ def elegir_limpieza(probs, gts, fovs, umbral, aperturas=(0, 1), cierres=(0, 1), 
     tabla = pd.DataFrame(filas)
     # Diferencias de Dice menores a la tolerancia no justifican una operación más.
     cand = tabla[tabla["dice"] >= tabla["dice"].max() - tolerancia]
-    mejor = cand.sort_values(["complejidad", "dice"], ascending=[True, False]).iloc[0]
+    mejor = cand.sort_values(["complejidad", "min_objeto", "cierre", "apertura"]).iloc[0]
     return parametros(umbral, mejor.apertura, mejor.cierre, mejor.min_objeto), tabla

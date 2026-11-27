@@ -119,7 +119,7 @@ def test_elegir_limpieza_prefiere_la_mas_simple_ante_empate():
     prob = gt.astype(float)                # predicción perfecta: no hace falta limpiar
     p, tabla = po.elegir_limpieza([prob], [gt], [np.ones_like(gt)], 0.5)
     assert (p["apertura"], p["cierre"], p["min_objeto"]) == (0, 0, 0)
-    assert len(tabla) == 2 * 2 * 4
+    assert len(tabla) == 2 * 2 * 7
 
 
 # ------------------------------------------------------------------ registro
@@ -139,12 +139,13 @@ def test_registro_columnas_id_y_agregados(tmp_path):
     filas = registro.filas_segmentacion(cfg, por_imagen)
     ruta = tmp_path / "r.csv"
     registro.registrar(filas, ruta)
-    registro.registrar(filas[:1], ruta)                       # acumula
+    registro.registrar(registro.filas_segmentacion(otra, por_imagen[:1]), ruta)   # otro experimento: acumula
     with open(ruta, encoding="utf-8-sig") as fh:
         leidas = list(csv.DictReader(fh))
     assert list(leidas[0].keys()) == registro.COLUMNAS
-    assert len(leidas) == 3 + 3 + 1                           # 3 imágenes + todos/rd/sano + 1
-    agg = [f for f in leidas if f["imagen_id"] == "AGREGADO" and f["grupo"] == "todos"][0]
+    assert len(leidas) == (3 + 3) + (1 + 2)                   # 3 imágenes + todos/rd/sano; 1 imagen + todos/sano
+    agg = [f for f in leidas if f["imagen_id"] == "AGREGADO" and f["grupo"] == "todos"
+           and f["experimento_id"] == cfg["experimento_id"]][0]
     assert float(agg["dice"]) == pytest.approx(0.6) and float(agg["dice_desvio"]) == pytest.approx(0.2)
     assert agg["hash_split"] and agg["hash_preproceso"] and agg["hardware"]
 
@@ -180,3 +181,17 @@ def test_comparar_estructura_identica():
     m[18:21, 3:37] = True
     c = descriptores.comparar_estructura(m, m, np.ones_like(m))
     assert c["longitud_esqueleto_px_dif"] == 0 and c["longitud_esqueleto_px_err_rel"] == 0
+
+
+def test_registro_reemplaza_el_mismo_experimento(tmp_path):
+    cfg = registro.config(tarea="segmentacion", modelo="X", conjunto_evaluado="val")
+    ruta = tmp_path / "r.csv"
+    registro.registrar(registro.filas_segmentacion(cfg, [dict(imagen_id="a", grupo="sano", dice=0.5)]), ruta)
+    otro = registro.config(tarea="segmentacion", modelo="Y", conjunto_evaluado="val")
+    registro.registrar(registro.filas_segmentacion(otro, [dict(imagen_id="a", grupo="sano", dice=0.7)]), ruta)
+    registro.registrar(registro.filas_segmentacion(cfg, [dict(imagen_id="a", grupo="sano", dice=0.6)]), ruta)
+    with open(ruta, encoding="utf-8-sig") as fh:
+        filas = list(csv.DictReader(fh))
+    x = [f for f in filas if f["modelo"] == "X" and f["imagen_id"] == "a"]
+    assert len(x) == 1 and float(x[0]["dice"]) == 0.6                # reemplazado, no duplicado
+    assert any(f["modelo"] == "Y" for f in filas)                     # los demás se conservan

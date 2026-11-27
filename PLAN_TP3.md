@@ -418,3 +418,19 @@ multiplican por ~2 **[verificar escala]**.
 - Líneas de base en validación (`pixi run lineas-base`): todo fondo (Dice 0, accuracy 0,906) y
   Frangi con umbral/limpieza elegidos en train (Dice 0,592 ± 0,089, accuracy 0,938). Frangi fragmenta
   la red: ~3,7× bifurcaciones y ~5× extremos que el gold standard. Es el piso para la Act. 3.
+
+## 10. Act. 3 cerrada (2026-11-27) — detalle en `resultados/act3/resumen.md`
+
+- 41 feature maps (`tp3.ml.features`), muestreo balanceado por imagen con fondo cercano a los vasos.
+- Validación (8 imágenes completas): RF 0,778 ± 0,056 · k-NN 0,762 · SVM lineal 0,762 · Frangi 0,592.
+  RF también es el más rápido (10 s/imagen + 13 s de features). Modelos en `modelos/ml_seg_*.joblib`
+  (el RF pesa 51 MB). Umbral y limpieza elegidos en validación (cierre 1, objeto mínimo 100–400 px).
+- Importancia: Hessiana, LoG y DoG (curvatura multiescala). Selección/PCA no mejoran al conjunto completo.
+- No supervisado: Dice 0,25 (intensidad) — separa iluminación, no vasos.
+- Anotación: ~500 px anotados ya dan Dice 0,73 (95 % del máximo). Trazos: los pinta Victoria en el widget.
+- Leakage (Act. 2): píxeles dispersos sin diferencia; bloques de vecinos mezclados inflan el Dice
+  (+0,07 RF, +0,19 k-NN k=1).
+- **Para Tomás:** los mapas de probabilidad de validación de los 3 modelos están en
+  `data/procesado/f2/act3/mapas/<familia>/<id>.npy` (float16) para la comparación de la Act. 7;
+  `tp3.ml.segmentacion.cargar("ml_seg_rf")` + `predecir_mapa` para test y degradaciones (Act. 8).
+- Trazos (Victoria): gruesos Dice ~0,52 (ruido de etiqueta); finos k-NN 0,60 / RF 0,55 (sesgo hacia vasos gruesos y fondo lejano). Test: se evalúa una sola vez en la Act. 7.

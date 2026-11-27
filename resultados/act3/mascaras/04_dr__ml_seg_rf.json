@@ -1,0 +1,29 @@
+{
+ "imagen": "04_dr",
+ "modelo": "Random Forest",
+ "archivo_modelo": "ml_seg_rf",
+ "postproceso": {
+  "umbral": 0.756,
+  "apertura": 0,
+  "cierre": 1,
+  "min_objeto": 100
+ },
+ "metricas": {
+  "dice": 0.7039155931475131,
+  "iou": 0.5431093757673985,
+  "sensibilidad": 0.7147323772975157,
+  "especificidad": 0.9756237406928908,
+  "precision": 0.6934213310968106,
+  "accuracy": 0.9569398864104499,
+  "tp": 88466,
+  "fp": 39113,
+  "fn": 35309,
+  "tn": 1565440,
+  "n_pixeles_fov": 1728328
+ },
+ "colores_tp_fp_fn": {
+  "TP": "#1baf7a",
+  "FP": "#eb6834",
+  "FN": "#2a78d6"
+ }
+}

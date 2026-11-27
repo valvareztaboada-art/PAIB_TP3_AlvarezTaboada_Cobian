@@ -52,6 +52,13 @@ pixi run act1-analisis          # Act. 1: contraste por canal, calibre y submues
 pixi run preprocesar --forzar   # regenera todas las imágenes preprocesadas y desbalance.csv
 pixi run act1-figuras           # figuras de la Act. 1 -> resultados/act1/
 pixi run lineas-base            # líneas de base sin aprendizaje en validación -> resultados/
+pixi run act3-muestras          # Act. 3: features y muestras de píxeles de train y validación (~3 min)
+pixi run act3-modelos           # Act. 3: grilla k-NN / SVM / RF, umbral y limpieza en validación (~25 min)
+pixi run act3-seleccion         # Act. 3: selección de features y PCA
+pixi run act3-no-supervisado    # Act. 3: k-means y GMM como referencia
+pixi run act3-anotacion         # Act. 3 y 2: curva de anotación y experimento de leakage
+pixi run act2-leakage-vecinos   # Act. 2: leakage con bloques de píxeles vecinos
+pixi run act3-figuras           # figuras de la Act. 3 -> resultados/act3/
 ```
 
 `pixi run manifest` rehace `data/manifest.csv` a partir de los archivos presentes; sólo tiene
@@ -62,6 +69,13 @@ sentido si cambia la base, porque es la referencia contra la que se verifica la 
 Las decisiones y los números que las justifican están en
 [`resultados/act1/resumen.md`](resultados/act1/resumen.md); los parámetros vigentes, en
 `config/preproceso.json`.
+
+## Segmentación con ML clásico (Act. 3)
+
+Resultados, decisiones y respuestas a las preguntas de la consigna en
+[`resultados/act3/resumen.md`](resultados/act3/resumen.md). Los modelos entrenados están en
+`modelos/ml_seg_{knn,svm,rf}.joblib`, cada uno con un `.json` que registra hiperparámetros,
+features, umbral, limpieza, hashes del split y del preprocesamiento y métricas de validación.
 
 ## Registro de experimentos
 
@@ -131,7 +145,7 @@ análisis de eficiencia en datos.
 | `src/tp3/splits.py` | División por imagen y su validación |
 | `src/tp3/preproceso.py` | Preprocesamiento común y caché de imágenes preprocesadas |
 | `src/tp3/metricas.py`, `postproceso.py`, `registro.py`, `descriptores.py` | Métricas, umbral y limpieza, CSV de experimentos y estructura vascular, compartidos por ML y DL |
-| `src/tp3/ml/` | ML clásico: feature maps, muestreo, segmentación y clasificación |
+| `src/tp3/ml/` | ML clásico: feature maps (`features.py`), muestreo de píxeles, modelos de segmentación, selección de features y evaluación |
 | `src/tp3/dl/` | Deep Learning: dataset de parches, U-Net, CNN, entrenamiento e inferencia |
 | `src/tp3/ui/` | Ventana con solapas por función (`ventana.py`) y secciones plegables (`secciones.py`) |
 | `scripts/` | Pasos del pipeline, numerados |

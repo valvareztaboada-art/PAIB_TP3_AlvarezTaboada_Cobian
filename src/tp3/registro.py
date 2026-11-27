@@ -193,7 +193,13 @@ def filas_clasificacion(cfg, metricas, imagenes=None):
 
 
 def registrar(filas, ruta=None):
-    """Agrega filas al CSV. Si el archivo tiene otras columnas (versión anterior), lo reescribe con todas."""
+    """Agrega filas al CSV.
+
+    Si un experimento con el mismo `experimento_id` ya estaba registrado (se volvió
+    a correr con la misma configuración), sus filas anteriores se reemplazan por
+    las nuevas: el CSV tiene una versión por experimento, con la fecha de la última
+    corrida. Si el archivo tiene otras columnas (versión anterior), se reescribe con todas.
+    """
     ruta = ruta or rutas.CSV_RESULTADOS
     filas = [filas] if isinstance(filas, dict) else list(filas)
     for f in filas:
@@ -204,18 +210,21 @@ def registrar(filas, ruta=None):
         with open(ruta, newline="", encoding="utf-8-sig") as fh:
             lector = csv.DictReader(fh)
             cabecera = lector.fieldnames
-            if cabecera != COLUMNAS:
-                existentes = list(lector)
+            existentes = list(lector)
     nuevas = [{c: _celda(f.get(c)) for c in COLUMNAS} for f in filas]
-    if cabecera == COLUMNAS:
+    ids_nuevos = {str(f["experimento_id"]) for f in nuevas if f.get("experimento_id")}
+    previas = [f for f in existentes if f.get("experimento_id") not in ids_nuevos]
+    if cabecera == COLUMNAS and len(previas) == len(existentes):
         with open(ruta, "a", newline="", encoding="utf-8-sig") as fh:
             csv.DictWriter(fh, fieldnames=COLUMNAS).writerows(nuevas)
     else:
         columnas = COLUMNAS + [c for c in (cabecera or []) if c not in COLUMNAS]
-        with open(ruta, "w", newline="", encoding="utf-8-sig") as fh:
+        temporal = ruta.with_suffix(".tmp")
+        with open(temporal, "w", newline="", encoding="utf-8-sig") as fh:
             w = csv.DictWriter(fh, fieldnames=columnas)
             w.writeheader()
-            w.writerows(existentes + nuevas)
+            w.writerows(previas + nuevas)
+        temporal.replace(ruta)
     return ruta
 
 

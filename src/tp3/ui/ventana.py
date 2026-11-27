@@ -94,6 +94,13 @@ def crear_ventana(show=True):
 
     base_hrf = SeccionBaseHRF(viewer, informar)
 
+    from tp3.ui.ml_seg import SeccionEntrenarML, SeccionFeatureMaps, SeccionSegmentarML, SeccionTrazos
+
+    feature_maps = SeccionFeatureMaps(viewer, informar)
+    entrenar_ml = SeccionEntrenarML(viewer, informar)
+    seg_ml = SeccionSegmentarML(viewer, informar)
+    trazos = SeccionTrazos(viewer, informar)
+
     def _cargar_pool():
         try:
             n = cargar_pool(viewer, rutas.POOL)
@@ -127,11 +134,13 @@ def crear_ventana(show=True):
         ("Descriptores", "Descriptores y feature maps", [
             ("Descriptores por ROI", descriptores.widget),
             ("Segmentación vascular asistida (Frangi)", segmentacion.widget),
-            ("Feature maps por píxel", pendiente("stack de intensidad, Gauss, gradiente, LoG/DoG, Gabor, LBP y estadísticos locales (Act. 3).")),
+            ("Feature maps por píxel", feature_maps.widget),
             ("Descriptores por imagen HRF", pendiente("densidad, esqueleto, calibre, tortuosidad y textura en ROIs peripapilar, macular y periférica (Act. 4).")),
         ]),
         ("Segmentar", "Segmentación de vasos", [
-            ("ML clásico (k-NN, SVM, Random Forest)", pendiente("entrenamiento con máscara completa o trazos, mapa de probabilidad y máscara final (Act. 3).")),
+            ("ML clásico · aplicar un modelo", seg_ml.widget),
+            ("ML clásico · entrenar y comparar k-NN, SVM y Random Forest", entrenar_ml.widget),
+            ("ML clásico · entrenamiento con trazos", trazos.widget),
             ("Deep Learning (U-Net)", pendiente("carga de pesos, inferencia por parches, probabilidad y máscara final (Act. 5).")),
         ]),
         ("Clasificar", "Clasificación sano / glaucoma / RD", [
@@ -154,5 +163,7 @@ def crear_ventana(show=True):
     pre.informe.native.setMaximumHeight(220)
     viewer.window.add_dock_widget(pre.informe.native, area="bottom", name="Informe")
     # Referencias a las herramientas: mantienen vivos los métodos conectados a sus botones.
-    viewer.window._herramientas_tp3 = dict(descriptores=descriptores, segmentacion=segmentacion, base_hrf=base_hrf)
+    viewer.window._herramientas_tp3 = dict(descriptores=descriptores, segmentacion=segmentacion, base_hrf=base_hrf,
+                                           feature_maps=feature_maps, seg_ml=seg_ml, trazos=trazos,
+                                           entrenar_ml=entrenar_ml)
     return viewer, solapas
