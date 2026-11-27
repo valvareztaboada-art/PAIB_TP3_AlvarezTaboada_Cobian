@@ -6,7 +6,7 @@ modulos = [
     "numpy", "scipy", "skimage", "sklearn", "pandas", "pywt", "cv2", "torch", "torchvision",
     "napari", "magicgui", "xlrd",
     "tp1.core", "tp2.texture", "tp2.structure", "tp2.measure", "tp2.radiomics", "tp2.ui",
-    "tp3.datos", "tp3.splits", "tp3.preproceso", "tp3.exploracion", "tp3.ui.ventana", "tp3.ui.base_hrf",
+    "tp3.datos", "tp3.splits", "tp3.preproceso", "tp3.exploracion", "tp3.metricas", "tp3.postproceso", "tp3.registro", "tp3.descriptores", "tp3.descarga", "tp3.ui.ventana", "tp3.ui.base_hrf",
 ]
 fallas = []
 for m in modulos:

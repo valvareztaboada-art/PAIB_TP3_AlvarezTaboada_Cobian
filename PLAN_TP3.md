@@ -125,20 +125,27 @@ prob: np.ndarray  # float32, HxW, [0,1], a resolución f, 0 fuera del FOV
 
 y a partir de ahí **todo es compartido**:
 
-| Función compartida | Módulo | La usa |
-|---|---|---|
-| `cargar_preprocesada(id)` | `datos.py` | Act. 1–8 |
-| `leer_split()` | `splits.py` | Act. 2–8 |
-| `elegir_umbral(probs_val, gts_val, fovs_val)` → máx. Dice medio en validación | `postproceso.py` | Act. 3, 5 |
-| `postprocesar(prob, umbral, r_apertura, r_cierre, min_obj)` | `postproceso.py` | Act. 3, 5, 7, 8 |
-| `metricas_segmentacion(mask, gt, fov)` → Dice, IoU, Se, Sp, accuracy | `metricas.py` | Act. 3, 5, 7, 8 |
-| `mapa_tp_fp_fn(mask, gt, fov)` → Labels 1/2/3 | `metricas.py` | Act. 7 |
-| `entropia(prob)` | `metricas.py` | Act. 7 |
-| `descriptores_vasculares(mask, fov)` (envuelve `tp2.structure.vascular`) | `descriptores.py` | Act. 4, 7 |
-| `metricas_clasificacion(y, y_pred)` | `metricas.py` | Act. 4, 6, 7 |
-| `degradar(img, tipo, **params)` | `degradaciones.py` | Act. 5, 8 |
-| `corregir_tp1(img, tipo)` | `tp1/core.py` | Act. 1, 8 |
-| `registrar_experimento(dict)` → CSV acumulativo | `registro.py` | Todas |
+Estado: ✅ implementado y con tests · ⏳ pendiente.
+
+| Función compartida | Módulo | La usa | |
+|---|---|---|---|
+| `cargar_preprocesada(id)` → dict(img, gt, fov, rgb); se genera sola si falta | `tp3.preproceso` | Act. 1–8 | ✅ |
+| `leer_split()` | `tp3.splits` | Act. 2–8 | ✅ |
+| `elegir_umbral(probs, gts, fovs)` → (umbral, curva): máx. Dice medio en validación | `tp3.postproceso` | Act. 3, 5 | ✅ |
+| `elegir_limpieza(probs, gts, fovs, umbral)` → (params, grilla): apertura, cierre, objeto mínimo | `tp3.postproceso` | Act. 3, 5 | ✅ |
+| `postprocesar(prob, fov, umbral, apertura, cierre, min_objeto)` → máscara final | `tp3.postproceso` | Act. 3, 5, 7, 8 | ✅ |
+| `metricas_segmentacion(mask, gt, fov)` → Dice, IoU, Se, Sp, precisión, accuracy, TP/FP/FN/TN | `tp3.metricas` | Act. 3, 5, 7, 8 | ✅ |
+| `metricas_umbral_libre(prob, gt, fov)` → AUC-ROC, AUC-PR (comparar sin fijar umbral) | `tp3.metricas` | Act. 3, 5 | ✅ |
+| `resumir(filas)` → media y desvío por imagen, global y por grupo | `tp3.metricas` | Act. 3, 5, 7 | ✅ |
+| `mapa_tp_fp_fn(mask, gt, fov)` → Labels 1 TP / 2 FP / 3 FN; `colores_tp_fp_fn()` | `tp3.metricas` | Act. 7 | ✅ |
+| `entropia(prob)`, `margen(prob)` | `tp3.metricas` | Act. 7 | ✅ |
+| `metricas_clasificacion(y, y_pred)` → matriz, Se/Sp/precisión/F1 por clase | `tp3.metricas` | Act. 4, 6, 7 | ✅ |
+| `descriptores_vasculares(mask, fov)`, `comparar_estructura(pred, gt, fov)` | `tp3.descriptores` | Act. 4, 7 | ✅ |
+| `registro.config(...)` + `filas_segmentacion` / `filas_clasificacion` + `registrar(filas)` | `tp3.registro` | Todas | ✅ |
+| `degradar(img, tipo, **params)` | `tp3.degradaciones` | Act. 5, 8 | ⏳ Tomás |
+| corrección TP1 según degradación | `tp1.core` | Act. 8 | ⏳ |
+
+Ejemplo de uso completo (con Frangi en lugar de un modelo): `scripts/06_lineas_base.py`.
 
 Los modelos de clasificación entregan `probas` de forma `(n_imagenes, 3)` con el orden de clases
 fijo `["sano", "glaucoma", "rd"]`.
@@ -402,3 +409,12 @@ multiplican por ~2 **[verificar escala]**.
   mediano es mayor (8,6 vs ~6 px): la mayor densidad vascular de los sanos puede ser en parte estilo
   de anotación. Comparar descriptores sobre gold standard vs segmentación predicha y discutirlo.
 - Pendiente de la Act. 1 que depende de la fóvea: escala del pool respecto de HRF (disco–fóvea).
+
+## 9. Módulos compartidos (2026-11-27)
+
+- `metricas.py`, `postproceso.py`, `registro.py`, `descriptores.py` con tests (`tests/test_metricas_postproceso.py`).
+- CSV de experimentos `resultados/resultados_tp3.csv`: columnas de la consigna, una fila por
+  experimento × imagen + AGREGADO (todos y por grupo). `experimento_id` = hash de la configuración.
+- Líneas de base en validación (`pixi run lineas-base`): todo fondo (Dice 0, accuracy 0,906) y
+  Frangi con umbral/limpieza elegidos en train (Dice 0,592 ± 0,089, accuracy 0,938). Frangi fragmenta
+  la red: ~3,7× bifurcaciones y ~5× extremos que el gold standard. Es el piso para la Act. 3.

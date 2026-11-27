@@ -51,6 +51,7 @@ pixi run splits                 # rehace config/splits.json (semilla 42) y lo va
 pixi run act1-analisis          # Act. 1: contraste por canal, calibre y submuestreo -> resultados/act1/
 pixi run preprocesar --forzar   # regenera todas las imágenes preprocesadas y desbalance.csv
 pixi run act1-figuras           # figuras de la Act. 1 -> resultados/act1/
+pixi run lineas-base            # líneas de base sin aprendizaje en validación -> resultados/
 ```
 
 `pixi run manifest` rehace `data/manifest.csv` a partir de los archivos presentes; sólo tiene
@@ -61,6 +62,21 @@ sentido si cambia la base, porque es la referencia contra la que se verifica la 
 Las decisiones y los números que las justifican están en
 [`resultados/act1/resumen.md`](resultados/act1/resumen.md); los parámetros vigentes, en
 `config/preproceso.json`.
+
+## Registro de experimentos
+
+`resultados/resultados_tp3.csv` acumula una fila por experimento × imagen evaluada, más filas
+`AGREGADO` con la media y el desvío entre imágenes (todas y por grupo diagnóstico). Tiene las
+columnas que pide la consigna: base, imagen, grupo y versión; tarea, enfoque y unidad de muestra;
+clases y muestras por clase; split y semilla; preprocesamiento; features, escalado, selección y
+PCA; modelo e hiperparámetros; campos de Deep Learning; tratamiento del desbalance; umbral y
+postproceso; métricas; tiempos y hardware; observaciones. Los valores compuestos se guardan como
+JSON. El `experimento_id` es un hash de la configuración: el mismo experimento repetido tiene el
+mismo id.
+
+Las métricas de segmentación se calculan dentro del FOV y por imagen (`src/tp3/metricas.py`); el
+umbral y la limpieza morfológica se eligen en validación (`src/tp3/postproceso.py`), igual para
+ML clásico y Deep Learning.
 
 ## Widget
 
@@ -113,6 +129,8 @@ análisis de eficiencia en datos.
 | `data/pool/` | Retinas de los TPs anteriores (conjunto externo) |
 | `src/tp3/datos.py` | Carga de HRF, grupos diagnósticos y centros del disco óptico |
 | `src/tp3/splits.py` | División por imagen y su validación |
+| `src/tp3/preproceso.py` | Preprocesamiento común y caché de imágenes preprocesadas |
+| `src/tp3/metricas.py`, `postproceso.py`, `registro.py`, `descriptores.py` | Métricas, umbral y limpieza, CSV de experimentos y estructura vascular, compartidos por ML y DL |
 | `src/tp3/ml/` | ML clásico: feature maps, muestreo, segmentación y clasificación |
 | `src/tp3/dl/` | Deep Learning: dataset de parches, U-Net, CNN, entrenamiento e inferencia |
 | `src/tp3/ui/` | Ventana con solapas por función (`ventana.py`) y secciones plegables (`secciones.py`) |
