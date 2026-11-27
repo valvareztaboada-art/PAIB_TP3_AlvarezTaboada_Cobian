@@ -2,7 +2,7 @@
 
 Base: HRF, subconjunto de segmentación (45 retinografías de 3504 × 2336 px; 15 sanas, 15 con
 glaucoma, 15 con retinopatía diabética), con gold standard de vasos y máscara de FOV.
-Regenerar todo: `pixi run act1-analisis`, `pixi run preprocesar`, `pixi run act1-figuras`.
+Datos: `pixi run datos`. Regenerar los análisis: `pixi run act1-analisis`, `pixi run preprocesar --forzar`, `pixi run act1-figuras`.
 
 ## Las dos tareas
 

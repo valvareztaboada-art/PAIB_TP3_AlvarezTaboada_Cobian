@@ -64,3 +64,33 @@ def test_hash_config_cambia_con_los_parametros():
     p = dict(pp.POR_DEFECTO)
     q = dict(p, factor=3)
     assert pp.hash_config(p) != pp.hash_config(q)
+
+
+hrf = pytest.mark.skipif(not pp.rutas.HRF_IMAGENES.exists(), reason="HRF no descargada")
+
+
+@hrf
+def test_cache_se_genera_sola_y_se_invalida_al_cambiar_config(tmp_path, monkeypatch):
+    """Una imagen que falta se genera al pedirla; otra configuración no reutiliza la caché."""
+    monkeypatch.setattr(pp.rutas, "PROCESADO", tmp_path)
+    cfg = {"parametros": dict(pp.POR_DEFECTO, factor=4)}  # chica y rápida
+    assert not pp.en_cache("01_h", cfg["parametros"])
+    r = pp.cargar_preprocesada("01_h", cfg)
+    assert pp.en_cache("01_h", cfg["parametros"])
+    assert r["img"].shape == (584, 876) and r["img"].dtype == np.float32
+    leida = pp.cargar_preprocesada("01_h", cfg, generar=False)
+    assert np.array_equal(leida["img"], r["img"]) and np.array_equal(leida["gt"], r["gt"])
+    otra = {"parametros": dict(cfg["parametros"], percentiles=[2.0, 98.0])}
+    assert not pp.en_cache("01_h", otra["parametros"])
+    with pytest.raises(FileNotFoundError):
+        pp.cargar_preprocesada("01_h", otra, generar=False)
+
+
+def test_descarga_no_repite_si_el_archivo_es_valido(tmp_path, monkeypatch):
+    """Si el archivo local ya tiene el hash esperado, no se vuelve a descargar."""
+    from tp3 import descarga
+
+    f = tmp_path / "x.bin"
+    f.write_bytes(b"no es la base")
+    monkeypatch.setitem(descarga.ARCHIVOS, "x.bin", (descarga.sha256(f), None))
+    assert descarga.descargar("x.bin", f) == f  # válido: no descarga

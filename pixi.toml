@@ -9,6 +9,7 @@ napari = "napari"
 python = "python"
 
 # TP3: pasos del pipeline (cada script agrega src/ al path)
+datos = "python scripts/00_datos.py"
 widget = "python widget_tp3.py"
 check-tp3 = "python scripts/check_entorno.py"
 manifest = "python scripts/01_manifest.py"

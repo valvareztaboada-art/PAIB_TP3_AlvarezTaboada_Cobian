@@ -392,9 +392,11 @@ multiplican por ~2 **[verificar escala]**.
 
 - `config/preproceso.json`: verde → ×2 (área) → percentiles 1–99 en el FOV → relleno fuera del FOV.
   Corrección de fondo y CLAHE quedan como opciones a comparar en validación (Act. 3).
-- Imágenes preprocesadas: `pixi run preprocesar` → `data/procesado/f2/` (no versionado; hash de
-  configuración `df3d045be95d`). Acceso: `tp3.preproceso.cargar_preprocesada(id)` →
-  dict(img, gt, fov, rgb). **Es la entrada común de ML y DL.**
+- Imágenes preprocesadas en `data/procesado/f2/` (no versionado; hash de configuración
+  `df3d045be95d`). Acceso: `tp3.preproceso.cargar_preprocesada(id)` → dict(img, gt, fov, rgb).
+  **Es la entrada común de ML y DL.** Si una imagen falta o es de otra configuración, se genera sola.
+- Puesta en marcha para cualquiera (Tomás, el profesor): `pixi install` → `pixi run datos` (descarga
+  HRF del sitio oficial, verifica contra `data/manifest.csv` y preprocesa) → `pixi run widget`.
 - Desbalance a ×2: sanos 11,6 %, glaucoma 8,8 %, RD 8,8 %; train/val/test 9,8 / 9,4 / 9,9 %.
 - **Para la Act. 4:** los sanos casi no tienen vasos de ≤ 3 px anotados (1,4 % vs ~20 %) y su calibre
   mediano es mayor (8,6 vs ~6 px): la mayor densidad vascular de los sanos puede ser en parte estilo

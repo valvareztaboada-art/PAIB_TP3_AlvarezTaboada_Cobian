@@ -1,7 +1,8 @@
 """Sección Datos › Base HRF: cargar una imagen con su gold standard y su FOV como capas.
 
-Usa las imágenes preprocesadas (data/procesado/) si existen; si no, la versión
-nativa. Informa grupo, conjunto del split y desbalance vaso / fondo.
+Usa las imágenes preprocesadas de data/procesado/; si falta alguna, la genera en
+el momento. Si HRF no está descargada, indica correr `pixi run datos`. Informa
+grupo, conjunto del split y desbalance vaso / fondo.
 """
 
 import traceback
@@ -33,10 +34,12 @@ class SeccionBaseHRF:
             self.split = splits.leer_split()
         except Exception:  # noqa: BLE001  sin split todavía
             self.split = None
-        try:
-            ids = datos.listar_ids()
-        except Exception:  # noqa: BLE001  HRF no descargada
-            ids = []
+        # La lista sale del manifiesto (versionado), así aparece aunque HRF no
+        # esté descargada; al cargar una imagen se avisa qué correr.
+        import pandas as pd
+
+        ids = pd.read_csv(rutas.MANIFEST).imagen_id.tolist() if rutas.MANIFEST.exists() else []
+        self.hrf_presente = rutas.HRF_IMAGENES.exists()
         for i in ids:
             conjunto = splits.conjunto_de(i, self.split) if self.split else "-"
             self.imagen.addItem(f"{i} · {datos.grupo_de(i)} · {conjunto}", i)
@@ -51,26 +54,26 @@ class SeccionBaseHRF:
             b = QPushButton(texto)
             b.clicked.connect(accion)
             lay.addWidget(b)
-        if not ids:
-            self.informar("Base HRF no encontrada en data/HRF/raw: ver la sección Datos del README.")
+        if not self.hrf_presente:
+            self.informar("BASE HRF · FALTAN DATOS\nNo se encontró HRF en data/HRF/raw.\n\n"
+                          "Correr en la terminal:  pixi run datos\n"
+                          "(descarga la base del sitio oficial, la verifica y genera las imágenes preprocesadas).")
 
     def cargar(self):
         try:
             i = self.imagen.currentData()
             if i is None:
                 raise ValueError("No hay imágenes HRF disponibles.")
-            try:
-                cfg = pp.leer_config()
-                r = pp.cargar_preprocesada(i, cfg)
-                origen = f"preprocesada ({cfg['parametros']['canal']}, ×{cfg['parametros']['factor']}, normalizada en el FOV)"
-                img, nombre_img = r["img"], f"{i} · canal {cfg['parametros']['canal']}"
-                rgb, gt, fov = r["rgb"], r["gt"], r["fov"]
-                limites = (0, 1)
-            except (FileNotFoundError, ValueError) as e:
-                rgb, gt, fov = datos.cargar(i)
-                gt = gt & fov
-                img, nombre_img, limites = rgb[..., 1], f"{i} · canal verde (nativo)", (0, 255)
-                origen = f"nativa (sin caché de preproceso: {e})"
+            cfg = pp.leer_config()
+            p = cfg["parametros"]
+            nueva = not pp.en_cache(i, p)
+            # Si falta en data/procesado/ (o es de otra configuración) se genera ahora.
+            r = pp.cargar_preprocesada(i, cfg)
+            origen = (f"preprocesada ({p['canal']}, ×{p['factor']}, normalizada en el FOV)"
+                      + (" · generada ahora y guardada en data/procesado/" if nueva else ""))
+            img, nombre_img = r["img"], f"{i} · canal {p['canal']}"
+            rgb, gt, fov = r["rgb"], r["gt"], r["fov"]
+            limites = (0, 1)
             if self.color.isChecked():
                 self.viewer.add_image(rgb, name=f"{i} · color", rgb=True, visible=False)
             self.viewer.add_image(img, name=nombre_img, colormap="gray", contrast_limits=limites)
@@ -90,6 +93,9 @@ class SeccionBaseHRF:
                 f"(~1 píxel de vaso cada {(n_fov - n_vaso) / max(n_vaso, 1):.1f} de fondo)\n\n"
                 "Fuera del FOV no se entrena ni se evalúa."
             )
+        except FileNotFoundError as e:
+            self.informar(f"BASE HRF · FALTAN DATOS\n{e}\n\nCorrer en la terminal:  pixi run datos\n"
+                          "(descarga HRF, la verifica y genera las imágenes preprocesadas).")
         except Exception as e:  # noqa: BLE001
             self.informar(f"BASE HRF · ERROR\n{e}\n\n{traceback.format_exc(limit=2)}")
 

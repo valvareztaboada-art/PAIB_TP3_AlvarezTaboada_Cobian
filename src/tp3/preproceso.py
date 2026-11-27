@@ -162,23 +162,106 @@ def rutas_cache(id_imagen, parametros):
     )
 
 
-def cargar_preprocesada(id_imagen, cfg=None):
-    """Lee de data/procesado/ la versión vigente; falla si la caché es de otra configuración."""
+# ------------------------------------------------------------------
+# Caché en disco (data/procesado/f<factor>/), regenerable
+# ------------------------------------------------------------------
+#
+# indice.json guarda el hash de la configuración con que se generó cada imagen.
+# Si la configuración cambia, o falta una imagen, se regenera sola al pedirla:
+# nadie tiene que acordarse de correr el preprocesamiento.
+
+def _ruta_indice(parametros):
+    return carpeta_cache(parametros) / "indice.json"
+
+
+def _indice_vigente(parametros):
+    """Índice de la caché si corresponde a esta configuración; si no, uno vacío."""
+    ruta, h = _ruta_indice(parametros), hash_config(parametros)
+    if ruta.exists():
+        indice = json.loads(ruta.read_text(encoding="utf-8"))
+        if indice.get("hash_config") == h:
+            return indice
+    return dict(hash_config=h, parametros=parametros, normalizacion_por_imagen={})
+
+
+def _guardar_indice(parametros, indice):
+    ruta = _ruta_indice(parametros)
+    temporal = ruta.with_suffix(".tmp")
+    temporal.write_text(json.dumps(indice, indent=1, ensure_ascii=False), encoding="utf-8")
+    temporal.replace(ruta)  # escritura atómica: nunca queda un índice a medias
+
+
+def guardar_en_cache(id_imagen, parametros, r, indice=None):
+    """Escribe una imagen preprocesada y la registra en el índice."""
+    import tifffile
+    from PIL import Image
+
+    carpeta_cache(parametros).mkdir(parents=True, exist_ok=True)
+    rc = rutas_cache(id_imagen, parametros)
+    tifffile.imwrite(rc["img"], r["img"], compression="zlib")
+    Image.fromarray(r["gt"].astype(np.uint8) * 255).save(rc["gt"])
+    Image.fromarray(r["fov"].astype(np.uint8) * 255).save(rc["fov"])
+    Image.fromarray(r["rgb"]).save(rc["rgb"])
+    indice = indice if indice is not None else _indice_vigente(parametros)
+    lo, hi = r["normalizacion"]
+    indice["normalizacion_por_imagen"][id_imagen] = dict(percentil_bajo=lo, percentil_alto=hi)
+    _guardar_indice(parametros, indice)
+    return indice
+
+
+def en_cache(id_imagen, parametros, indice=None):
+    indice = indice if indice is not None else _indice_vigente(parametros)
+    return id_imagen in indice["normalizacion_por_imagen"] and all(
+        q.exists() for q in rutas_cache(id_imagen, parametros).values()
+    )
+
+
+def cargar_preprocesada(id_imagen, cfg=None, generar=True):
+    """Imagen preprocesada (img, gt, fov, rgb) con la configuración vigente.
+
+    Si no está en data/procesado/, o se generó con otra configuración, se genera
+    en el momento a partir de HRF (~1 s) y queda guardada. Con generar=False
+    se exige que ya exista.
+    """
     import tifffile
     from PIL import Image
 
     cfg = cfg or leer_config()
     p = cfg["parametros"]
-    indice = carpeta_cache(p) / "indice.json"
-    if not indice.exists():
-        raise FileNotFoundError("Falta la caché de imágenes preprocesadas: correr `pixi run preprocesar`.")
-    if json.loads(indice.read_text(encoding="utf-8"))["hash_config"] != hash_config(p):
-        raise ValueError("La caché es de otra configuración de preproceso: correr `pixi run preprocesar`.")
-    r = rutas_cache(id_imagen, p)
+    if not en_cache(id_imagen, p):
+        if not generar:
+            raise FileNotFoundError(f"{id_imagen} no está preprocesada con la configuración vigente.")
+        r = preparar(id_imagen, p)
+        guardar_en_cache(id_imagen, p, r)
+        return {k: r[k] for k in ("img", "gt", "fov", "rgb")}
+    rc = rutas_cache(id_imagen, p)
     leer = lambda q: np.asarray(Image.open(q))  # noqa: E731
     return dict(
-        img=tifffile.imread(r["img"]),
-        gt=leer(r["gt"]) > 0,
-        fov=leer(r["fov"]) > 0,
-        rgb=leer(r["rgb"]),
+        img=tifffile.imread(rc["img"]),
+        gt=leer(rc["gt"]) > 0,
+        fov=leer(rc["fov"]) > 0,
+        rgb=leer(rc["rgb"]),
     )
+
+
+def generar_cache(cfg=None, ids=None, forzar=False, progreso=None):
+    """Preprocesa todas las imágenes (o `ids`). Sin `forzar`, saltea las que ya están vigentes.
+
+    Devuelve {id: dict(img, gt, fov, rgb)} sólo de las imágenes generadas en esta llamada.
+    """
+    cfg = cfg or leer_config()
+    p = cfg["parametros"]
+    ids = ids or datos.listar_ids()
+    indice = _indice_vigente(p)
+    generadas = {}
+    for n, i in enumerate(ids, 1):
+        if not forzar and en_cache(i, p, indice):
+            if progreso:
+                progreso(n, len(ids), i, None)
+            continue
+        r = preparar(i, p)
+        indice = guardar_en_cache(i, p, r, indice)
+        generadas[i] = r
+        if progreso:
+            progreso(n, len(ids), i, r)
+    return generadas

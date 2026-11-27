@@ -20,37 +20,41 @@ por dos expertos que publica la misma base.
 > Budai A., Bock R., Maier A., Hornegger J., Michelson G. *Robust Vessel Segmentation in Fundus
 > Images*. International Journal of Biomedical Imaging, 2013. Licencia CC-BY 4.0.
 
-Los datos no se incluyen en el repositorio. Para descargarlos:
-
-```powershell
-curl -L -o all.zip https://www5.cs.fau.de/fileadmin/research/datasets/fundus-images/all.zip
-mkdir data/HRF/raw
-tar -xf all.zip -C data/HRF/raw            # crea images/, manual1/ y mask/
-curl -L -o data/HRF/raw/optic_disk_centers.xls https://www5.cs.fau.de/fileadmin/research/datasets/fundus-images/optic_disk_centers.xls
-```
-
-`data/manifest.csv` registra el SHA-256 de cada archivo, de modo que se puede comprobar que se
-trabaja con la misma base.
+Los datos no se incluyen en el repositorio: se descargan del sitio oficial con un comando (ver
+abajo). `data/manifest.csv` registra el SHA-256 de cada imagen, gold standard y FOV, y la descarga
+se verifica contra esos valores para garantizar que se trabaja con la misma base.
 
 Las retinas de los TPs anteriores (`data/pool/`, 13 imágenes con sus hashes en `manifest.json`) no
 se usan para entrenar: son un conjunto externo para evaluar robustez frente a degradaciones.
 
-## Reproducción
+## Puesta en marcha
 
 ```powershell
 pixi install
-pixi run check-tp3     # verifica el entorno y los módulos del proyecto
-pixi run manifest      # verifica las 45 imágenes y escribe data/manifest.csv
-pixi run splits        # escribe config/splits.json (semilla 42)
-pixi run act1-analisis # contraste por canal, calibre y efecto del submuestreo -> resultados/act1/
-pixi run preprocesar   # imágenes preprocesadas según config/preproceso.json -> data/procesado/
-pixi run act1-figuras  # figuras de la Act. 1 -> resultados/act1/
-pixi run test
+pixi run datos         # descarga HRF (~76 MB), la verifica y genera las imágenes preprocesadas
 pixi run widget        # abre napari con el widget del TP3
 ```
 
-`data/procesado/` no se versiona: `pixi run preprocesar` la regenera idéntica a partir de HRF y de
-`config/preproceso.json`, y los modelos verifican que la caché corresponda a esa configuración.
+`pixi run datos` saltea lo que ya esté y sea correcto: la segunda vez sólo verifica.
+
+Las imágenes preprocesadas (`data/procesado/`) no se versionan: se generan a partir de HRF y de
+`config/preproceso.json`. Cada imagen que falte, o que se haya generado con otra configuración, se
+regenera sola al pedirla (desde el widget o con `tp3.preproceso.cargar_preprocesada`), así que
+nunca se trabaja con una versión desactualizada.
+
+## Reproducir los análisis
+
+```powershell
+pixi run test                   # pruebas automatizadas
+pixi run check-tp3              # entorno y módulos del proyecto
+pixi run splits                 # rehace config/splits.json (semilla 42) y lo valida
+pixi run act1-analisis          # Act. 1: contraste por canal, calibre y submuestreo -> resultados/act1/
+pixi run preprocesar --forzar   # regenera todas las imágenes preprocesadas y desbalance.csv
+pixi run act1-figuras           # figuras de la Act. 1 -> resultados/act1/
+```
+
+`pixi run manifest` rehace `data/manifest.csv` a partir de los archivos presentes; sólo tiene
+sentido si cambia la base, porque es la referencia contra la que se verifica la descarga.
 
 ## Preprocesamiento (Act. 1)
 
