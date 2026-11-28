@@ -443,3 +443,21 @@ multiplican por ~2 **[verificar escala]**.
 - `config/landmarks.csv`: disco de los expertos + fóvea propuesta (mediana 2,45 diámetros de disco del
   disco). Revisión manual en Datos › Disco óptico y fóvea (Victoria). Sospechosas: 02_g, 02_dr (disco),
   03_g, 10_g, 14_g, 13_dr (fóvea).
+- Diagnóstico previo de iluminación (`pixi run act1-iluminacion`): HRF tiene desnivel de fondo
+  centro-periferia 0,29 del rango (Retina6 del TP1: 0,20; Retina1: 0,02). Es la motivación para haber
+  probado corrección de fondo y CLAHE; la corrección lo elimina (0,02) pero la segmentación no mejora.
+
+## 12. Act. 4 (2026-11-28)
+
+- Landmarks revisados (45/45). Distancia disco-fóvea mediana 2,41 DD (1,96-3,12).
+- ROIs (`tp3.rois`): peripapilar = anillo 1-2 radios de disco; macular = 1 DD de radio alrededor de la
+  fóvea; periferia = resto del FOV; el disco en sí queda afuera. Más el FOV completo.
+- Máscaras fuera de fold (`pixi run act4-mascaras`): RF de la Act. 3 reentrenado sin cada fold de
+  desarrollo (fold 0 = modelo final); test predicho con el modelo final, sin métricas (Act. 7).
+- Descriptores por imagen (`tp3.descriptores_imagen`): 6 vasculares × 4 ROIs (gt y pred) + 20 de
+  textura × 4 ROIs. Calibre = media de 2·EDT en el esqueleto (la mediana sale cuantizada).
+- Clasificación (`tp3.ml.clasificacion`): imputación → escalado → SelectKBest → k-NN/SVM/RF (+ Dummy),
+  CV anidada (externa = 5 folds del split, interna 3 folds), repetida con 10 particiones al azar.
+  Conjuntos: textura, vascular gt/pred, completo gt/pred. Mejor modelo "aplicable" = sin gt.
+- Para Tomás (Act. 6-7): `modelos/ml_clf_*` (entrenados con las 36), `resultados/act4/descriptores_*.csv`
+  (incluyen las 9 de test) y máscaras de test en `resultados/act4/mascaras_oof/`.

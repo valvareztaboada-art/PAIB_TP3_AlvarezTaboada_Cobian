@@ -61,7 +61,11 @@ pixi run act2-leakage-vecinos   # Act. 2: leakage con bloques de píxeles vecino
 pixi run act3-figuras           # figuras de la Act. 3 -> resultados/act3/
 pixi run act3-trazos            # Act. 3: k-NN / SVM / RF entrenados con los trazos guardados
 pixi run act1-preproceso-tp1    # Act. 1: ¿conviene la corrección de fondo / CLAHE del TP1? (~15 min)
+pixi run act1-iluminacion       # Act. 1: desnivel de iluminación de HRF vs las retinas del TP1
 pixi run landmarks              # Act. 4: disco (expertos) y fóvea propuesta -> config/landmarks.csv
+pixi run act4-mascaras          # Act. 4: máscaras de vasos predichas fuera de fold (~40 min)
+pixi run act4-descriptores      # Act. 4: descriptores vasculares (GT y predichos) y de textura por ROI
+pixi run act4-clasificacion     # Act. 4: k-NN / SVM / RF con CV anidada, importancia, modelos finales
 ```
 
 `pixi run manifest` rehace `data/manifest.csv` a partir de los archivos presentes; sólo tiene
@@ -85,6 +89,13 @@ Resultados, decisiones y respuestas a las preguntas de la consigna en
 `modelos/ml_seg_{knn,svm,rf}.joblib`, cada uno con un `.json` que registra hiperparámetros,
 features, umbral, limpieza, hashes del split y del preprocesamiento y métricas de validación.
 
+## Clasificación con ML clásico (Act. 4)
+
+ROIs, descriptores, comparación gold standard vs segmentación predicha, validación cruzada anidada
+y discusión en [`resultados/act4/resumen.md`](resultados/act4/resumen.md). El disco óptico y la fóvea
+de cada imagen (revisados a mano) están en `config/landmarks.csv`; los clasificadores finales, en
+`modelos/ml_clf_{knn,svm,rf}`.
+
 ## Registro de experimentos
 
 `resultados/resultados_tp3.csv` acumula una fila por experimento × imagen evaluada, más filas
@@ -107,11 +118,11 @@ solapas con secciones plegables:
 
 | Solapa | Secciones |
 |---|---|
-| Datos | Base HRF · Pool de retinas (conjunto externo) · ROIs de medición |
+| Datos | Base HRF · Disco óptico y fóvea · Pool de retinas (conjunto externo) · ROIs de medición |
 | Calidad | Medición en ROIs · Diagnóstico de ruido y artefactos · Estimación de ruido · Métricas de calidad antes/después |
 | Preproceso | Escala de grises y recorte · Reducción de ruido · Deconvolución · Artefactos periódicos (notch) · Corrección de fondo · Realce · Degradaciones controladas |
 | Descriptores | Descriptores por ROI (intensidad, forma, estructura vascular, LBP, Gabor, Wavelet, multiescala, puntos de interés, radiómica) · Segmentación vascular asistida (Frangi) · Feature maps por píxel · Descriptores por imagen HRF |
-| Segmentar | ML clásico (k-NN, SVM, Random Forest) · Deep Learning (U-Net) |
+| Segmentar | ML clásico: aplicar un modelo, entrenar y comparar, entrenar con trazos · Deep Learning (U-Net) |
 | Clasificar | ML clásico (k-NN, SVM, Random Forest) · Deep Learning (CNN) |
 | Resultados | Registro del pipeline y CSV · Archivos de resultados · Comparación ML vs DL · Robustez frente a degradaciones |
 
@@ -153,11 +164,12 @@ análisis de eficiencia en datos.
 | `src/tp3/splits.py` | División por imagen y su validación |
 | `src/tp3/preproceso.py` | Preprocesamiento común y caché de imágenes preprocesadas |
 | `src/tp3/metricas.py`, `postproceso.py`, `registro.py`, `descriptores.py` | Métricas, umbral y limpieza, CSV de experimentos y estructura vascular, compartidos por ML y DL |
-| `src/tp3/ml/` | ML clásico: feature maps (`features.py`), muestreo de píxeles, modelos de segmentación, selección de features y evaluación |
+| `src/tp3/landmarks.py`, `rois.py`, `descriptores_imagen.py` | Disco y fóvea, ROIs peripapilar / macular / periferia y vector de descriptores por imagen |
+| `src/tp3/ml/` | ML clásico: feature maps (`features.py`), muestreo de píxeles, modelos de segmentación, selección de features, evaluación, máscaras fuera de fold y clasificación por imagen |
 | `src/tp3/dl/` | Deep Learning: dataset de parches, U-Net, CNN, entrenamiento e inferencia |
 | `src/tp3/ui/` | Ventana con solapas por función (`ventana.py`) y secciones plegables (`secciones.py`) |
 | `scripts/` | Pasos del pipeline, numerados |
-| `config/` | División de los datos y parámetros de preprocesamiento |
+| `config/` | División de los datos, parámetros de preprocesamiento y disco/fóvea de cada imagen |
 | `modelos/` | Pesos entrenados y su configuración |
 | `resultados/` | CSV acumulativo de experimentos y figuras |
 | `tests/` | Pruebas automatizadas |

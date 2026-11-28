@@ -228,6 +228,28 @@ def registrar(filas, ruta=None):
     return ruta
 
 
+def quitar(condicion, ruta=None):
+    """Borra las filas para las que condicion(fila: dict de texto) es verdadera. Devuelve cuántas.
+
+    Para limpiar corridas anteriores de un script cuando cambia la identidad de sus experimentos.
+    """
+    ruta = ruta or rutas.CSV_RESULTADOS
+    if not ruta.exists() or not ruta.stat().st_size:
+        return 0
+    with open(ruta, newline="", encoding="utf-8-sig") as fh:
+        lector = csv.DictReader(fh)
+        cabecera, filas = lector.fieldnames, list(lector)
+    quedan = [f for f in filas if not condicion(f)]
+    if len(quedan) < len(filas):
+        temporal = ruta.with_suffix(".tmp")
+        with open(temporal, "w", newline="", encoding="utf-8-sig") as fh:
+            w = csv.DictWriter(fh, fieldnames=cabecera)
+            w.writeheader()
+            w.writerows(quedan)
+        temporal.replace(ruta)
+    return len(filas) - len(quedan)
+
+
 def leer(ruta=None):
     import pandas as pd
 

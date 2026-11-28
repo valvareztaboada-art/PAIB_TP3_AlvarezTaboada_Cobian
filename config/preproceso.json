@@ -19,5 +19,5 @@
     "relleno_fuera_fov": "Evita que Gauss, gradiente, LoG o Gabor respondan al borde negro del campo de visión.",
     "erosion_fov_muestreo_px": "Sólo para muestrear píxeles de entrenamiento lejos del borde del campo (se pierde el 1,0 % del FOV); valor fijo, no optimizado. Las métricas usan el FOV sin erosionar."
   },
-  "preprocesamiento_tp1": "No se aplica. Comparado en validación con los mismos píxeles (RF y k-NN): corrección de fondo (σ = 105 px, resta), CLAHE (mosaico 112 px, límite 0,01) y ambas empeoran el AUC-PR (RF 0,846 -> 0,832 / 0,833 / 0,820). resultados/act1/preproceso_tp1.csv. Se usa en la Act. 8 para corregir imágenes degradadas."
+  "preprocesamiento_tp1": "No se aplica. Motivación para probarlo: HRF tiene desnivel de iluminación centro-periferia (0,29 del rango, mayor que la Retina6 del TP1, 0,20; resultados/act1/iluminacion.csv). Comparado en validación con los mismos píxeles (RF y k-NN): corrección de fondo (σ = 105 px, resta), CLAHE (mosaico 112 px, límite 0,01) y ambas empeoran el AUC-PR (RF 0,846 -> 0,832 / 0,833 / 0,820). resultados/act1/preproceso_tp1.csv. Se usa en la Act. 8 para corregir imágenes degradadas."
 }

@@ -98,6 +98,11 @@ def crear_ventana(show=True):
 
     landmarks_ui = SeccionLandmarks(viewer, informar)
 
+    from tp3.ui.clasificacion_ui import SeccionClasificarML, SeccionDescriptoresImagen
+
+    desc_imagen = SeccionDescriptoresImagen(viewer, informar)
+    clasificar_ml = SeccionClasificarML(viewer, informar)
+
     from tp3.ui.ml_seg import SeccionEntrenarML, SeccionFeatureMaps, SeccionSegmentarML, SeccionTrazos
 
     feature_maps = SeccionFeatureMaps(viewer, informar)
@@ -140,7 +145,7 @@ def crear_ventana(show=True):
             ("Descriptores por ROI", descriptores.widget),
             ("Segmentación vascular asistida (Frangi)", segmentacion.widget),
             ("Feature maps por píxel", feature_maps.widget),
-            ("Descriptores por imagen HRF", pendiente("densidad, esqueleto, calibre, tortuosidad y textura en ROIs peripapilar, macular y periférica (Act. 4).")),
+            ("Descriptores por imagen HRF (ROIs peripapilar, macular, periferia)", desc_imagen.widget),
         ]),
         ("Segmentar", "Segmentación de vasos", [
             ("ML clásico · aplicar un modelo", seg_ml.widget),
@@ -149,7 +154,7 @@ def crear_ventana(show=True):
             ("Deep Learning (U-Net)", pendiente("carga de pesos, inferencia por parches, probabilidad y máscara final (Act. 5).")),
         ]),
         ("Clasificar", "Clasificación sano / glaucoma / RD", [
-            ("ML clásico (k-NN, SVM, Random Forest)", pendiente("vector de descriptores por imagen y validación cruzada (Act. 4).")),
+            ("ML clásico (k-NN, SVM, Random Forest)", clasificar_ml.widget),
             ("Deep Learning (CNN)", pendiente("CNN desde cero y preentrenada, mapas de activación (Act. 6).")),
         ]),
         ("Resultados", "Registro, resultados y comparación", [
@@ -170,5 +175,6 @@ def crear_ventana(show=True):
     # Referencias a las herramientas: mantienen vivos los métodos conectados a sus botones.
     viewer.window._herramientas_tp3 = dict(descriptores=descriptores, segmentacion=segmentacion, base_hrf=base_hrf,
                                            feature_maps=feature_maps, seg_ml=seg_ml, trazos=trazos,
-                                           entrenar_ml=entrenar_ml, landmarks=landmarks_ui)
+                                           entrenar_ml=entrenar_ml, landmarks=landmarks_ui,
+                                           desc_imagen=desc_imagen, clasificar_ml=clasificar_ml)
     return viewer, solapas

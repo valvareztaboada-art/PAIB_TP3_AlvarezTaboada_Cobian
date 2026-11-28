@@ -28,6 +28,10 @@ act2-leakage-vecinos = "python scripts/13_act2_leakage_vecinos.py"
 act3-trazos = "python scripts/14_act3_trazos.py"
 act1-preproceso-tp1 = "python scripts/15_act1_preproceso_tp1.py"
 landmarks = "python scripts/16_landmarks.py"
+act1-iluminacion = "python scripts/17_act1_diagnostico_iluminacion.py"
+act4-mascaras = "python scripts/18_act4_mascaras.py"
+act4-descriptores = "python scripts/19_act4_descriptores.py"
+act4-clasificacion = "python scripts/20_act4_clasificacion.py"
 test = "python -m pytest tests -q"
 
 # Chequeos principales para clase

@@ -2,7 +2,8 @@
 
 Base: HRF, subconjunto de segmentación (45 retinografías de 3504 × 2336 px; 15 sanas, 15 con
 glaucoma, 15 con retinopatía diabética), con gold standard de vasos y máscara de FOV.
-Datos: `pixi run datos`. Regenerar los análisis: `pixi run act1-analisis`, `pixi run preprocesar --forzar`, `pixi run act1-figuras`.
+Datos: `pixi run datos`. Regenerar los análisis: `pixi run act1-analisis`, `pixi run preprocesar --forzar`, `pixi run act1-figuras`,
+`pixi run act1-iluminacion`, `pixi run act1-preproceso-tp1`.
 
 ## Las dos tareas
 
@@ -78,6 +79,28 @@ iluminación global entre retinas sin que el disco óptico o píxeles saturados 
 Fuera del FOV se copia el valor del píxel del FOV más cercano, para que los filtros no respondan
 al borde negro del campo.
 
+### Preprocesamiento del TP1: diagnóstico previo (`iluminacion.csv`, `act1_iluminacion.png`)
+
+En el TP1 la retina con iluminación no uniforme (Retina6) se corrigió con corrección de fondo
+(gaussiano grande, por resta) y CLAHE. Antes de probar esas correcciones se midió si HRF tiene el
+problema que corrigen, con medidas que no dependen de la ganancia ni del offset (comparables entre
+HRF y las retinas del TP1). El fondo se estima con un cierre en escala de grises (borra los vasos,
+que son oscuros) y un gaussiano grande; centro = r < 0,35 R y periferia = 0,75–0,95 R del FOV.
+`pixi run act1-iluminacion`.
+
+| Medida (/ rango de la imagen) | HRF, mediana [P10–P90] | Retina1 del TP1 (referencia) | Retina6 del TP1 (iluminación no uniforme) |
+|---|---|---|---|
+| Desnivel de fondo centro − periferia | **0,29** [0,16–0,37] | 0,02 | 0,20 |
+| Rango del fondo dentro del FOV (P95 − P5) | **0,63** [0,54–0,70] | 0,50 | 0,57 |
+
+**HRF tiene un desnivel de iluminación (viñeteado: periferia más oscura) mayor que el de la Retina6
+del TP1** en la mayoría de las imágenes. Ese diagnóstico es lo que justifica probar la corrección de
+fondo, y CLAHE como corrección del contraste local. Las correcciones hacen lo que deben: la de fondo
+lleva el desnivel de 0,29 a 0,02 (el nivel de la retina de referencia) y CLAHE lo baja a 0,20. En
+cambio, ninguna iguala el contraste de los vasos entre periferia y centro (black-hat P90, mediana 0,86
+en las cuatro variantes); esa medida depende de cuántos vasos hay en cada zona, así que no se compara
+con los recortes del TP1. La pregunta que queda es si corregir el fondo mejora la segmentación:
+
 ### Preprocesamiento del TP1: no se aplica (`preproceso_tp1.csv`, `act1_preproceso_tp1.png`)
 
 Se comparó en validación, con los mejores Random Forest y k-NN de la Act. 3 y **exactamente los
@@ -93,8 +116,8 @@ gaussiano σ = 105 px por resta, CLAHE con mosaico de 112 px y límite 0,01, y a
 | CLAHE | 0,833 | 0,757 | 0,812 | 0,748 |
 | Corrección de fondo + CLAHE | 0,820 | 0,750 | 0,802 | 0,740 |
 
-Las tres variantes empeoran levemente y combinarlas empeora más. Interpretación (hipótesis, no
-verificada por separado): las features más importantes (LoG, DoG, Hessiana, gradiente; Act. 3) ya
+Las tres variantes empeoran levemente y combinarlas empeora más, aunque la corrección de fondo sí
+elimina el desnivel medido arriba. Interpretación (hipótesis, no verificada por separado): las features más importantes (LoG, DoG, Hessiana, gradiente; Act. 3) ya
 son filtros pasa-banda que ignoran el fondo de variación lenta, y la normalización por percentiles
 ya iguala el contraste global entre retinas, así que la corrección no agrega información; en cambio
 puede introducir artefactos (el gaussiano grande se contamina con el disco óptico, muy brillante) y
@@ -137,5 +160,7 @@ Act. 4 con los descriptores calculados sobre la segmentación predicha.
 | `calibre_por_imagen.csv` | percentiles del diámetro y fracción por calibre, por imagen |
 | `calibre_histograma.csv` | histograma de diámetros por grupo |
 | `submuestreo.csv` | conservación por calibre, longitud, fragmentación y proporción de vaso por imagen, factor y umbral |
+| `iluminacion.csv` | desnivel y rango del fondo y contraste vascular periferia/centro, por imagen y variante del TP1 (y Retina1/Retina6) |
+| `preproceso_tp1.csv` | AUC-PR, Dice, sensibilidad y umbral por variante del TP1 y modelo |
 | `desbalance.csv` | píxeles de FOV, vaso y fondo por imagen a la resolución de trabajo, con su conjunto y fold |
 | `act1_*.png` | figuras |

@@ -1,0 +1,385 @@
+grupo,n_columnas,caida_media,caida_desvio,conjunto,familia,agrupacion
+vascular · macular,6,0.05111111111111111,0.12044499111533721,completo_pred,svm,familia_roi
+glcm · macular,5,0.04444444444444444,0.10343881513902918,completo_pred,svm,familia_roi
+gabor · macular,6,0.043333333333333335,0.09831292945877174,completo_pred,svm,familia_roi
+vascular · peripapilar,6,0.037777777777777764,0.11024103782055522,completo_pred,svm,familia_roi
+intensidad · fov,2,0.01851851851851852,0.04140866624999611,completo_pred,svm,familia_roi
+gabor · periferia,6,0.01851851851851851,0.07075915990571406,completo_pred,svm,familia_roi
+vascular · periferia,6,0.012592592592592594,0.061912810945087,completo_pred,svm,familia_roi
+intensidad · periferia,2,0.012592592592592594,0.03522220274953701,completo_pred,svm,familia_roi
+vascular · fov,6,0.012222222222222228,0.09662408598154781,completo_pred,svm,familia_roi
+wavelet · macular,3,0.009629629629629634,0.03126066347556919,completo_pred,svm,familia_roi
+gabor · fov,6,0.00111111111111111,0.047777777777777766,completo_pred,svm,familia_roi
+wavelet · periferia,3,0.0,0.0,completo_pred,svm,familia_roi
+glcm · periferia,5,-0.0033333333333333327,0.02333333333333333,completo_pred,svm,familia_roi
+wavelet · peripapilar,3,-0.004444444444444444,0.0268512132746546,completo_pred,svm,familia_roi
+wavelet · fov,3,-0.005555555555555554,0.029917582261858356,completo_pred,svm,familia_roi
+lbp · macular,4,-0.007777777777777777,0.03515398226568083,completo_pred,svm,familia_roi
+lbp · peripapilar,4,-0.011481481481481481,0.06392403756706216,completo_pred,svm,familia_roi
+intensidad · macular,2,-0.011851851851851843,0.08353966226570325,completo_pred,svm,familia_roi
+glcm · fov,5,-0.01666666666666666,0.04999999999999998,completo_pred,svm,familia_roi
+intensidad · peripapilar,2,-0.02111111111111111,0.05543319859229519,completo_pred,svm,familia_roi
+lbp · fov,4,-0.024814814814814814,0.06835415722052206,completo_pred,svm,familia_roi
+glcm · peripapilar,5,-0.02592592592592592,0.06928995160692485,completo_pred,svm,familia_roi
+lbp · periferia,4,-0.02962962962962963,0.07416660886852144,completo_pred,svm,familia_roi
+gabor · peripapilar,6,-0.0325925925925926,0.07913801734155157,completo_pred,svm,familia_roi
+tex_gabor_l4_magnitud__macular,1,0.048888888888888885,0.1022222222222222,completo_pred,svm,columna
+tex_glcm_jointenergy__macular,1,0.04000000000000001,0.11278735591510686,completo_pred,svm,columna
+vasc_extremos__peripapilar,1,0.03111111111111111,0.06953105709849784,completo_pred,svm,columna
+vasc_longitud__peripapilar,1,0.0311111111111111,0.06953105709849784,completo_pred,svm,columna
+tex_glcm_contrast__macular,1,0.02666666666666667,0.064060156912887,completo_pred,svm,columna
+vasc_longitud__macular,1,0.02444444444444444,0.07466798940627307,completo_pred,svm,columna
+tex_intensidad_media__periferia,1,0.022222222222222223,0.04444444444444445,completo_pred,svm,columna
+tex_intensidad_media__fov,1,0.01777777777777778,0.04073400617738525,completo_pred,svm,columna
+vasc_extremos__fov,1,0.011111111111111106,0.052115730664704776,completo_pred,svm,columna
+vasc_densidad__macular,1,0.009999999999999986,0.06449231938191756,completo_pred,svm,columna
+tex_gabor_l4_anisotropia__periferia,1,0.008888888888888889,0.030143688813890086,completo_pred,svm,columna
+vasc_tortuosidad__periferia,1,0.007777777777777785,0.036868133384526804,completo_pred,svm,columna
+tex_wavelet_d2_energia__macular,1,0.00666666666666667,0.026387426860084273,completo_pred,svm,columna
+tex_gabor_l8_anisotropia__fov,1,0.006666666666666665,0.03265986323710904,completo_pred,svm,columna
+tex_gabor_l8_anisotropia__periferia,1,0.006666666666666665,0.03265986323710904,completo_pred,svm,columna
+tex_glcm_correlation__macular,1,0.005555555555555563,0.06406979219261554,completo_pred,svm,columna
+tex_intensidad_desvio__macular,1,0.0044444444444444505,0.07685162873684706,completo_pred,svm,columna
+tex_wavelet_d1_energia__macular,1,0.002222222222222223,0.01555555555555556,completo_pred,svm,columna
+tex_lbp_p8r1_entropia__peripapilar,1,0.002222222222222223,0.01555555555555556,completo_pred,svm,columna
+tex_lbp_p8r1_uniformidad__peripapilar,1,0.002222222222222223,0.01555555555555556,completo_pred,svm,columna
+vasc_tortuosidad__fov,1,0.0011111111111111183,0.037663225014840644,completo_pred,svm,columna
+tex_glcm_jointentropy__macular,1,4.440892098500626e-18,0.04303314829119352,completo_pred,svm,columna
+tex_glcm_correlation__fov,1,0.0,0.0,completo_pred,svm,columna
+tex_gabor_l16_magnitud__peripapilar,1,0.0,0.0,completo_pred,svm,columna
+tex_glcm_jointentropy__peripapilar,1,0.0,0.0,completo_pred,svm,columna
+tex_glcm_contrast__peripapilar,1,0.0,0.0,completo_pred,svm,columna
+tex_wavelet_d2_energia__peripapilar,1,0.0,0.0,completo_pred,svm,columna
+tex_gabor_l8_magnitud__peripapilar,1,0.0,0.0,completo_pred,svm,columna
+tex_gabor_l16_anisotropia__peripapilar,1,0.0,0.0,completo_pred,svm,columna
+tex_wavelet_d2_energia__fov,1,0.0,0.0,completo_pred,svm,columna
+tex_gabor_l16_magnitud__fov,1,0.0,0.0,completo_pred,svm,columna
+tex_gabor_l16_anisotropia__fov,1,0.0,0.0,completo_pred,svm,columna
+tex_intensidad_media__peripapilar,1,0.0,0.0,completo_pred,svm,columna
+tex_glcm_contrast__fov,1,0.0,0.0,completo_pred,svm,columna
+tex_glcm_jointentropy__fov,1,0.0,0.0,completo_pred,svm,columna
+tex_glcm_idm__fov,1,0.0,0.0,completo_pred,svm,columna
+tex_gabor_l8_magnitud__fov,1,0.0,0.0,completo_pred,svm,columna
+tex_lbp_p16r2_entropia__fov,1,0.0,0.0,completo_pred,svm,columna
+tex_lbp_p16r2_uniformidad__fov,1,0.0,0.0,completo_pred,svm,columna
+tex_wavelet_d3_energia__fov,1,0.0,0.0,completo_pred,svm,columna
+vasc_longitud__periferia,1,0.0,0.0,completo_pred,svm,columna
+vasc_densidad__peripapilar,1,0.0,0.0,completo_pred,svm,columna
+vasc_longitud__fov,1,0.0,0.0,completo_pred,svm,columna
+vasc_calibre__fov,1,0.0,0.0,completo_pred,svm,columna
+vasc_tortuosidad__macular,1,0.0,0.0,completo_pred,svm,columna
+tex_lbp_p16r2_entropia__periferia,1,0.0,0.0,completo_pred,svm,columna
+tex_gabor_l8_magnitud__periferia,1,0.0,0.0,completo_pred,svm,columna
+tex_wavelet_d3_energia__periferia,1,0.0,0.0,completo_pred,svm,columna
+vasc_bifurcaciones__fov,1,0.0,0.0,completo_pred,svm,columna
+tex_glcm_correlation__periferia,1,0.0,0.0,completo_pred,svm,columna
+tex_glcm_idm__periferia,1,0.0,0.0,completo_pred,svm,columna
+vasc_densidad__fov,1,0.0,0.0,completo_pred,svm,columna
+tex_glcm_jointentropy__periferia,1,0.0,0.0,completo_pred,svm,columna
+tex_wavelet_d2_energia__periferia,1,0.0,0.0,completo_pred,svm,columna
+tex_wavelet_d1_energia__peripapilar,1,0.0,0.0,completo_pred,svm,columna
+tex_wavelet_d3_energia__peripapilar,1,0.0,0.0,completo_pred,svm,columna
+tex_lbp_p16r2_entropia__peripapilar,1,0.0,0.0,completo_pred,svm,columna
+tex_lbp_p16r2_uniformidad__peripapilar,1,0.0,0.0,completo_pred,svm,columna
+tex_gabor_l16_magnitud__periferia,1,0.0,0.0,completo_pred,svm,columna
+tex_gabor_l8_anisotropia__macular,1,0.0,0.0,completo_pred,svm,columna
+tex_gabor_l8_magnitud__macular,1,0.0,0.0,completo_pred,svm,columna
+tex_lbp_p16r2_entropia__macular,1,0.0,0.0,completo_pred,svm,columna
+tex_intensidad_desvio__periferia,1,0.0,0.0,completo_pred,svm,columna
+tex_lbp_p16r2_uniformidad__periferia,1,0.0,0.0,completo_pred,svm,columna
+tex_gabor_l16_anisotropia__periferia,1,0.0,0.0,completo_pred,svm,columna
+tex_wavelet_d3_energia__macular,1,0.0,0.0,completo_pred,svm,columna
+tex_gabor_l16_magnitud__macular,1,0.0,0.0,completo_pred,svm,columna
+tex_gabor_l4_anisotropia__macular,1,0.0,0.0,completo_pred,svm,columna
+tex_gabor_l16_anisotropia__macular,1,0.0,0.0,completo_pred,svm,columna
+tex_lbp_p16r2_uniformidad__macular,1,0.0,0.0,completo_pred,svm,columna
+tex_lbp_p8r1_uniformidad__macular,1,0.0,0.0,completo_pred,svm,columna
+tex_lbp_p8r1_entropia__macular,1,0.0,0.0,completo_pred,svm,columna
+vasc_extremos__periferia,1,0.0,0.0,completo_pred,svm,columna
+vasc_bifurcaciones__periferia,1,0.0,0.0,completo_pred,svm,columna
+vasc_calibre__periferia,1,0.0,0.0,completo_pred,svm,columna
+vasc_bifurcaciones__peripapilar,1,0.0,0.0,completo_pred,svm,columna
+vasc_calibre__macular,1,0.0,0.0,completo_pred,svm,columna
+vasc_densidad__periferia,1,0.0,0.0,completo_pred,svm,columna
+tex_wavelet_d1_energia__periferia,1,0.0,0.0,completo_pred,svm,columna
+tex_glcm_contrast__periferia,1,0.0,0.0,completo_pred,svm,columna
+tex_gabor_l8_anisotropia__peripapilar,1,-0.002222222222222223,0.01555555555555556,completo_pred,svm,columna
+tex_wavelet_d1_energia__fov,1,-0.0033333333333333327,0.023333333333333327,completo_pred,svm,columna
+vasc_bifurcaciones__macular,1,-0.0033333333333333327,0.023333333333333327,completo_pred,svm,columna
+tex_intensidad_desvio__fov,1,-0.0033333333333333327,0.023333333333333327,completo_pred,svm,columna
+tex_glcm_jointenergy__periferia,1,-0.0033333333333333327,0.023333333333333327,completo_pred,svm,columna
+vasc_extremos__macular,1,-0.003333333333333335,0.07063206700139034,completo_pred,svm,columna
+tex_glcm_jointenergy__fov,1,-0.006666666666666665,0.03265986323710904,completo_pred,svm,columna
+tex_glcm_idm__peripapilar,1,-0.006666666666666665,0.03265986323710904,completo_pred,svm,columna
+tex_lbp_p8r1_uniformidad__fov,1,-0.006666666666666665,0.03265986323710904,completo_pred,svm,columna
+tex_lbp_p8r1_entropia__periferia,1,-0.006666666666666665,0.03265986323710904,completo_pred,svm,columna
+vasc_calibre__peripapilar,1,-0.006666666666666665,0.03265986323710904,completo_pred,svm,columna
+tex_gabor_l4_anisotropia__fov,1,-0.009999999999999998,0.03958114029012638,completo_pred,svm,columna
+tex_glcm_jointenergy__peripapilar,1,-0.009999999999999998,0.03958114029012638,completo_pred,svm,columna
+tex_lbp_p8r1_entropia__fov,1,-0.009999999999999998,0.03958114029012638,completo_pred,svm,columna
+tex_gabor_l4_magnitud__fov,1,-0.009999999999999998,0.03958114029012638,completo_pred,svm,columna
+tex_intensidad_desvio__peripapilar,1,-0.01333333333333333,0.04521553322083511,completo_pred,svm,columna
+tex_lbp_p8r1_uniformidad__periferia,1,-0.01333333333333333,0.04521553322083511,completo_pred,svm,columna
+tex_gabor_l4_magnitud__periferia,1,-0.01333333333333333,0.04521553322083511,completo_pred,svm,columna
+tex_intensidad_media__macular,1,-0.016666666666666666,0.04999999999999999,completo_pred,svm,columna
+vasc_tortuosidad__peripapilar,1,-0.024444444444444442,0.06863753427324668,completo_pred,svm,columna
+tex_glcm_correlation__peripapilar,1,-0.025555555555555554,0.06498812807062114,completo_pred,svm,columna
+tex_gabor_l4_magnitud__peripapilar,1,-0.02666666666666666,0.06110100926607785,completo_pred,svm,columna
+tex_gabor_l4_anisotropia__peripapilar,1,-0.02666666666666666,0.061101009266077845,completo_pred,svm,columna
+tex_glcm_idm__macular,1,-0.02666666666666666,0.06110100926607786,completo_pred,svm,columna
+vascular · macular,6,0.14666666666666667,0.16829818726115545,completo_gt,rf,familia_roi
+vascular · periferia,6,0.05444444444444444,0.09438342255224112,completo_gt,rf,familia_roi
+vascular · fov,6,0.015555555555555553,0.052946125269654615,completo_gt,rf,familia_roi
+wavelet · macular,3,0.01222222222222222,0.04344714399114921,completo_gt,rf,familia_roi
+vascular · peripapilar,6,0.010370370370370375,0.032322109969291024,completo_gt,rf,familia_roi
+intensidad · fov,2,0.0,0.0,completo_gt,rf,familia_roi
+gabor · fov,6,0.0,0.0,completo_gt,rf,familia_roi
+lbp · fov,4,0.0,0.0,completo_gt,rf,familia_roi
+gabor · peripapilar,6,0.0,0.0,completo_gt,rf,familia_roi
+lbp · peripapilar,4,0.0,0.0,completo_gt,rf,familia_roi
+intensidad · peripapilar,2,0.0,0.0,completo_gt,rf,familia_roi
+glcm · fov,5,0.0,0.0,completo_gt,rf,familia_roi
+wavelet · fov,3,0.0,0.0,completo_gt,rf,familia_roi
+wavelet · peripapilar,3,0.0,0.0,completo_gt,rf,familia_roi
+intensidad · macular,2,0.0,0.0,completo_gt,rf,familia_roi
+glcm · peripapilar,5,0.0,0.0,completo_gt,rf,familia_roi
+intensidad · periferia,2,0.0,0.0,completo_gt,rf,familia_roi
+glcm · macular,5,0.0,0.0,completo_gt,rf,familia_roi
+gabor · macular,6,0.0,0.0,completo_gt,rf,familia_roi
+lbp · macular,4,0.0,0.0,completo_gt,rf,familia_roi
+glcm · periferia,5,0.0,0.0,completo_gt,rf,familia_roi
+wavelet · periferia,3,0.0,0.0,completo_gt,rf,familia_roi
+gabor · periferia,6,0.0,0.0,completo_gt,rf,familia_roi
+lbp · periferia,4,0.0,0.0,completo_gt,rf,familia_roi
+vasc_densidad__macular,1,0.06888888888888892,0.16122984130859608,completo_gt,rf,columna
+vasc_calibre__periferia,1,0.020000000000000007,0.05416025603090642,completo_gt,rf,columna
+tex_wavelet_d2_energia__macular,1,0.016666666666666663,0.04999999999999999,completo_gt,rf,columna
+tex_intensidad_media__fov,1,0.0,0.0,completo_gt,rf,columna
+tex_lbp_p16r2_entropia__fov,1,0.0,0.0,completo_gt,rf,columna
+tex_intensidad_desvio__fov,1,0.0,0.0,completo_gt,rf,columna
+tex_lbp_p8r1_entropia__fov,1,0.0,0.0,completo_gt,rf,columna
+tex_lbp_p8r1_uniformidad__fov,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l8_magnitud__fov,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l8_anisotropia__fov,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l16_magnitud__fov,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l16_anisotropia__fov,1,0.0,0.0,completo_gt,rf,columna
+tex_wavelet_d3_energia__fov,1,0.0,0.0,completo_gt,rf,columna
+tex_wavelet_d2_energia__fov,1,0.0,0.0,completo_gt,rf,columna
+tex_wavelet_d1_energia__fov,1,0.0,0.0,completo_gt,rf,columna
+tex_glcm_contrast__fov,1,0.0,0.0,completo_gt,rf,columna
+tex_glcm_jointentropy__fov,1,0.0,0.0,completo_gt,rf,columna
+tex_glcm_jointenergy__fov,1,0.0,0.0,completo_gt,rf,columna
+tex_glcm_idm__fov,1,0.0,0.0,completo_gt,rf,columna
+tex_glcm_correlation__fov,1,0.0,0.0,completo_gt,rf,columna
+tex_intensidad_media__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+tex_intensidad_desvio__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+tex_lbp_p8r1_entropia__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+tex_lbp_p8r1_uniformidad__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+tex_lbp_p16r2_entropia__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+tex_lbp_p16r2_uniformidad__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l4_magnitud__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l4_anisotropia__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l8_magnitud__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l8_anisotropia__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l16_magnitud__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l16_anisotropia__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+tex_wavelet_d3_energia__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+tex_wavelet_d2_energia__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+tex_wavelet_d1_energia__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+tex_glcm_contrast__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+tex_glcm_jointentropy__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+tex_lbp_p16r2_uniformidad__fov,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l4_magnitud__fov,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l4_anisotropia__fov,1,0.0,0.0,completo_gt,rf,columna
+tex_glcm_correlation__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+tex_glcm_idm__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+tex_glcm_jointenergy__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+tex_intensidad_media__macular,1,0.0,0.0,completo_gt,rf,columna
+tex_lbp_p16r2_entropia__macular,1,0.0,0.0,completo_gt,rf,columna
+tex_lbp_p16r2_uniformidad__macular,1,0.0,0.0,completo_gt,rf,columna
+tex_lbp_p8r1_entropia__macular,1,0.0,0.0,completo_gt,rf,columna
+tex_intensidad_desvio__macular,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l4_anisotropia__macular,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l8_magnitud__macular,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l16_magnitud__macular,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l8_anisotropia__macular,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l16_anisotropia__macular,1,0.0,0.0,completo_gt,rf,columna
+tex_wavelet_d3_energia__macular,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l4_magnitud__macular,1,0.0,0.0,completo_gt,rf,columna
+tex_lbp_p8r1_uniformidad__macular,1,0.0,0.0,completo_gt,rf,columna
+tex_glcm_jointentropy__macular,1,0.0,0.0,completo_gt,rf,columna
+tex_glcm_jointenergy__macular,1,0.0,0.0,completo_gt,rf,columna
+tex_glcm_idm__macular,1,0.0,0.0,completo_gt,rf,columna
+tex_glcm_correlation__macular,1,0.0,0.0,completo_gt,rf,columna
+tex_intensidad_media__periferia,1,0.0,0.0,completo_gt,rf,columna
+tex_intensidad_desvio__periferia,1,0.0,0.0,completo_gt,rf,columna
+tex_lbp_p8r1_entropia__periferia,1,0.0,0.0,completo_gt,rf,columna
+tex_lbp_p8r1_uniformidad__periferia,1,0.0,0.0,completo_gt,rf,columna
+tex_lbp_p16r2_entropia__periferia,1,0.0,0.0,completo_gt,rf,columna
+tex_lbp_p16r2_uniformidad__periferia,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l4_magnitud__periferia,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l4_anisotropia__periferia,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l8_magnitud__periferia,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l8_anisotropia__periferia,1,0.0,0.0,completo_gt,rf,columna
+tex_wavelet_d1_energia__macular,1,0.0,0.0,completo_gt,rf,columna
+tex_glcm_contrast__macular,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l16_anisotropia__periferia,1,0.0,0.0,completo_gt,rf,columna
+tex_gabor_l16_magnitud__periferia,1,0.0,0.0,completo_gt,rf,columna
+tex_wavelet_d3_energia__periferia,1,0.0,0.0,completo_gt,rf,columna
+tex_wavelet_d2_energia__periferia,1,0.0,0.0,completo_gt,rf,columna
+tex_glcm_jointentropy__periferia,1,0.0,0.0,completo_gt,rf,columna
+tex_glcm_jointenergy__periferia,1,0.0,0.0,completo_gt,rf,columna
+tex_wavelet_d1_energia__periferia,1,0.0,0.0,completo_gt,rf,columna
+tex_glcm_contrast__periferia,1,0.0,0.0,completo_gt,rf,columna
+vasc_densidad__fov,1,0.0,0.0,completo_gt,rf,columna
+vasc_longitud__fov,1,0.0,0.0,completo_gt,rf,columna
+vasc_bifurcaciones__fov,1,0.0,0.0,completo_gt,rf,columna
+vasc_extremos__fov,1,0.0,0.0,completo_gt,rf,columna
+vasc_calibre__fov,1,0.0,0.0,completo_gt,rf,columna
+vasc_tortuosidad__fov,1,0.0,0.0,completo_gt,rf,columna
+tex_glcm_idm__periferia,1,0.0,0.0,completo_gt,rf,columna
+tex_glcm_correlation__periferia,1,0.0,0.0,completo_gt,rf,columna
+vasc_longitud__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+vasc_densidad__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+vasc_calibre__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+vasc_bifurcaciones__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+vasc_tortuosidad__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+vasc_extremos__macular,1,0.0,0.0,completo_gt,rf,columna
+vasc_calibre__macular,1,0.0,0.0,completo_gt,rf,columna
+vasc_extremos__peripapilar,1,0.0,0.0,completo_gt,rf,columna
+vasc_longitud__periferia,1,0.0,0.0,completo_gt,rf,columna
+vasc_bifurcaciones__periferia,1,0.0,0.0,completo_gt,rf,columna
+vasc_densidad__periferia,1,0.0,0.0,completo_gt,rf,columna
+vasc_tortuosidad__macular,1,0.0,0.0,completo_gt,rf,columna
+vasc_extremos__periferia,1,0.0,0.0,completo_gt,rf,columna
+vasc_tortuosidad__periferia,1,0.0,0.0,completo_gt,rf,columna
+vasc_bifurcaciones__macular,1,-0.016666666666666653,0.0787635937708768,completo_gt,rf,columna
+vasc_longitud__macular,1,-0.016666666666666663,0.04999999999999999,completo_gt,rf,columna
+vascular · macular,6,0.13407407407407407,0.1254107107263307,completo_pred,rf,familia_roi
+vascular · peripapilar,6,0.09185185185185185,0.12554189808818006,completo_pred,rf,familia_roi
+gabor · periferia,6,0.05777777777777774,0.07197393218089619,completo_pred,rf,familia_roi
+vascular · fov,6,0.049999999999999996,0.07980170898672312,completo_pred,rf,familia_roi
+glcm · macular,5,0.03444444444444444,0.09222222222222222,completo_pred,rf,familia_roi
+wavelet · macular,3,0.02148148148148148,0.04387912065072558,completo_pred,rf,familia_roi
+wavelet · periferia,3,0.014814814814814807,0.03777051491550208,completo_pred,rf,familia_roi
+lbp · peripapilar,4,0.011481481481481471,0.07571243698266882,completo_pred,rf,familia_roi
+gabor · macular,6,0.011111111111111113,0.03333333333333334,completo_pred,rf,familia_roi
+gabor · fov,6,0.008148148148148142,0.028964762660766134,completo_pred,rf,familia_roi
+wavelet · fov,3,0.007407407407407403,0.027715980642769922,completo_pred,rf,familia_roi
+glcm · fov,5,0.005925925925925923,0.024966369698300312,completo_pred,rf,familia_roi
+glcm · periferia,5,0.002222222222222221,0.015555555555555546,completo_pred,rf,familia_roi
+intensidad · macular,2,0.0022222222222222188,0.027125679146074888,completo_pred,rf,familia_roi
+glcm · peripapilar,5,0.0,0.0,completo_pred,rf,familia_roi
+intensidad · peripapilar,2,0.0,0.0,completo_pred,rf,familia_roi
+vascular · periferia,6,0.0,0.0,completo_pred,rf,familia_roi
+wavelet · peripapilar,3,0.0,0.0,completo_pred,rf,familia_roi
+intensidad · periferia,2,-0.007407407407407418,0.052378280087892415,completo_pred,rf,familia_roi
+intensidad · fov,2,-0.008148148148148158,0.04462309772393788,completo_pred,rf,familia_roi
+lbp · fov,4,-0.010370370370370375,0.032322109969291024,completo_pred,rf,familia_roi
+gabor · peripapilar,6,-0.011111111111111117,0.03333333333333335,completo_pred,rf,familia_roi
+lbp · periferia,4,-0.01407407407407408,0.03695546572819682,completo_pred,rf,familia_roi
+lbp · macular,4,-0.015555555555555562,0.038554114606438844,completo_pred,rf,familia_roi
+vasc_extremos__peripapilar,1,0.08222222222222221,0.09312145262114205,completo_pred,rf,columna
+vasc_longitud__macular,1,0.055555555555555546,0.09999999999999999,completo_pred,rf,columna
+vasc_densidad__macular,1,0.045555555555555544,0.08512155433464356,completo_pred,rf,columna
+tex_gabor_l4_anisotropia__periferia,1,0.04333333333333332,0.07310570733153766,completo_pred,rf,columna
+vasc_extremos__fov,1,0.03666666666666665,0.07167312632386727,completo_pred,rf,columna
+tex_glcm_correlation__macular,1,0.032222222222222215,0.07122386893572152,completo_pred,rf,columna
+tex_gabor_l8_anisotropia__periferia,1,0.02666666666666665,0.04745368112013914,completo_pred,rf,columna
+tex_gabor_l4_magnitud__macular,1,0.015555555555555559,0.03855411460643883,completo_pred,rf,columna
+tex_wavelet_d1_energia__fov,1,0.015555555555555546,0.03855411460643881,completo_pred,rf,columna
+tex_wavelet_d1_energia__periferia,1,0.015555555555555546,0.03855411460643881,completo_pred,rf,columna
+tex_wavelet_d1_energia__macular,1,0.008888888888888885,0.030143688813890072,completo_pred,rf,columna
+tex_glcm_jointentropy__fov,1,0.008888888888888884,0.030143688813890065,completo_pred,rf,columna
+tex_glcm_jointenergy__fov,1,0.006666666666666663,0.026387426860084245,completo_pred,rf,columna
+tex_glcm_contrast__macular,1,0.004444444444444442,0.021773242158072678,completo_pred,rf,columna
+tex_intensidad_media__fov,1,0.004444444444444429,0.05862624870343519,completo_pred,rf,columna
+tex_wavelet_d2_energia__macular,1,0.002222222222222223,0.01555555555555556,completo_pred,rf,columna
+tex_gabor_l4_anisotropia__fov,1,0.002222222222222221,0.015555555555555545,completo_pred,rf,columna
+tex_glcm_jointenergy__periferia,1,0.002222222222222221,0.015555555555555543,completo_pred,rf,columna
+tex_intensidad_media__macular,1,0.002222222222222221,0.015555555555555543,completo_pred,rf,columna
+tex_glcm_jointenergy__peripapilar,1,0.0,0.0,completo_pred,rf,columna
+tex_glcm_jointentropy__peripapilar,1,0.0,0.0,completo_pred,rf,columna
+tex_intensidad_desvio__peripapilar,1,0.0,0.0,completo_pred,rf,columna
+tex_gabor_l4_magnitud__peripapilar,1,0.0,0.0,completo_pred,rf,columna
+tex_lbp_p16r2_uniformidad__peripapilar,1,0.0,0.0,completo_pred,rf,columna
+tex_glcm_idm__peripapilar,1,0.0,0.0,completo_pred,rf,columna
+tex_glcm_correlation__peripapilar,1,0.0,0.0,completo_pred,rf,columna
+tex_gabor_l4_magnitud__fov,1,0.0,0.0,completo_pred,rf,columna
+tex_gabor_l8_magnitud__fov,1,0.0,0.0,completo_pred,rf,columna
+tex_gabor_l16_anisotropia__fov,1,0.0,0.0,completo_pred,rf,columna
+tex_wavelet_d3_energia__fov,1,0.0,0.0,completo_pred,rf,columna
+tex_gabor_l16_magnitud__fov,1,0.0,0.0,completo_pred,rf,columna
+tex_gabor_l8_anisotropia__fov,1,0.0,0.0,completo_pred,rf,columna
+tex_glcm_contrast__fov,1,0.0,0.0,completo_pred,rf,columna
+tex_wavelet_d2_energia__fov,1,0.0,0.0,completo_pred,rf,columna
+tex_glcm_idm__fov,1,0.0,0.0,completo_pred,rf,columna
+tex_glcm_correlation__fov,1,0.0,0.0,completo_pred,rf,columna
+tex_intensidad_media__peripapilar,1,0.0,0.0,completo_pred,rf,columna
+tex_lbp_p16r2_uniformidad__fov,1,0.0,0.0,completo_pred,rf,columna
+tex_lbp_p16r2_entropia__fov,1,0.0,0.0,completo_pred,rf,columna
+tex_intensidad_desvio__fov,1,0.0,0.0,completo_pred,rf,columna
+vasc_longitud__peripapilar,1,0.0,0.0,completo_pred,rf,columna
+vasc_densidad__peripapilar,1,0.0,0.0,completo_pred,rf,columna
+vasc_tortuosidad__fov,1,0.0,0.0,completo_pred,rf,columna
+vasc_bifurcaciones__peripapilar,1,0.0,0.0,completo_pred,rf,columna
+vasc_tortuosidad__peripapilar,1,0.0,0.0,completo_pred,rf,columna
+tex_lbp_p16r2_entropia__periferia,1,0.0,0.0,completo_pred,rf,columna
+tex_glcm_contrast__peripapilar,1,0.0,0.0,completo_pred,rf,columna
+tex_wavelet_d1_energia__peripapilar,1,0.0,0.0,completo_pred,rf,columna
+tex_wavelet_d3_energia__peripapilar,1,0.0,0.0,completo_pred,rf,columna
+tex_wavelet_d2_energia__peripapilar,1,0.0,0.0,completo_pred,rf,columna
+tex_gabor_l16_anisotropia__peripapilar,1,0.0,0.0,completo_pred,rf,columna
+tex_gabor_l16_magnitud__peripapilar,1,0.0,0.0,completo_pred,rf,columna
+tex_gabor_l8_magnitud__peripapilar,1,0.0,0.0,completo_pred,rf,columna
+tex_gabor_l8_anisotropia__peripapilar,1,0.0,0.0,completo_pred,rf,columna
+tex_gabor_l16_anisotropia__macular,1,0.0,0.0,completo_pred,rf,columna
+tex_gabor_l4_anisotropia__macular,1,0.0,0.0,completo_pred,rf,columna
+tex_gabor_l16_magnitud__periferia,1,0.0,0.0,completo_pred,rf,columna
+tex_wavelet_d3_energia__macular,1,0.0,0.0,completo_pred,rf,columna
+tex_gabor_l16_magnitud__macular,1,0.0,0.0,completo_pred,rf,columna
+tex_glcm_jointentropy__macular,1,0.0,0.0,completo_pred,rf,columna
+tex_intensidad_desvio__periferia,1,0.0,0.0,completo_pred,rf,columna
+tex_gabor_l4_magnitud__periferia,1,0.0,0.0,completo_pred,rf,columna
+tex_glcm_jointenergy__macular,1,0.0,0.0,completo_pred,rf,columna
+tex_glcm_idm__macular,1,0.0,0.0,completo_pred,rf,columna
+tex_gabor_l16_anisotropia__periferia,1,0.0,0.0,completo_pred,rf,columna
+tex_gabor_l8_magnitud__periferia,1,0.0,0.0,completo_pred,rf,columna
+tex_lbp_p16r2_entropia__macular,1,0.0,0.0,completo_pred,rf,columna
+tex_gabor_l8_magnitud__macular,1,0.0,0.0,completo_pred,rf,columna
+tex_gabor_l8_anisotropia__macular,1,0.0,0.0,completo_pred,rf,columna
+tex_lbp_p16r2_uniformidad__macular,1,0.0,0.0,completo_pred,rf,columna
+tex_lbp_p8r1_uniformidad__macular,1,0.0,0.0,completo_pred,rf,columna
+tex_lbp_p8r1_entropia__macular,1,0.0,0.0,completo_pred,rf,columna
+vasc_calibre__macular,1,0.0,0.0,completo_pred,rf,columna
+vasc_tortuosidad__macular,1,0.0,0.0,completo_pred,rf,columna
+vasc_densidad__periferia,1,0.0,0.0,completo_pred,rf,columna
+vasc_longitud__periferia,1,0.0,0.0,completo_pred,rf,columna
+vasc_bifurcaciones__periferia,1,0.0,0.0,completo_pred,rf,columna
+vasc_calibre__peripapilar,1,0.0,0.0,completo_pred,rf,columna
+tex_glcm_contrast__periferia,1,0.0,0.0,completo_pred,rf,columna
+tex_wavelet_d2_energia__periferia,1,0.0,0.0,completo_pred,rf,columna
+tex_glcm_correlation__periferia,1,0.0,0.0,completo_pred,rf,columna
+vasc_densidad__fov,1,0.0,0.0,completo_pred,rf,columna
+vasc_longitud__fov,1,0.0,0.0,completo_pred,rf,columna
+vasc_bifurcaciones__fov,1,0.0,0.0,completo_pred,rf,columna
+vasc_calibre__fov,1,0.0,0.0,completo_pred,rf,columna
+tex_glcm_jointentropy__periferia,1,0.0,0.0,completo_pred,rf,columna
+tex_glcm_idm__periferia,1,0.0,0.0,completo_pred,rf,columna
+tex_wavelet_d3_energia__periferia,1,0.0,0.0,completo_pred,rf,columna
+vasc_calibre__periferia,1,0.0,0.0,completo_pred,rf,columna
+vasc_extremos__periferia,1,0.0,0.0,completo_pred,rf,columna
+vasc_tortuosidad__periferia,1,0.0,0.0,completo_pred,rf,columna
+vasc_extremos__macular,1,0.0,0.0,completo_pred,rf,columna
+vasc_bifurcaciones__macular,1,0.0,0.0,completo_pred,rf,columna
+tex_lbp_p16r2_uniformidad__periferia,1,-0.002222222222222223,0.01555555555555556,completo_pred,rf,columna
+tex_intensidad_media__periferia,1,-0.004444444444444462,0.0626966043540706,completo_pred,rf,columna
+tex_gabor_l4_anisotropia__peripapilar,1,-0.00666666666666667,0.026387426860084273,completo_pred,rf,columna
+tex_intensidad_desvio__macular,1,-0.00666666666666667,0.026387426860084273,completo_pred,rf,columna
+tex_lbp_p8r1_entropia__peripapilar,1,-0.008888888888888892,0.030143688813890093,completo_pred,rf,columna
+tex_lbp_p8r1_entropia__periferia,1,-0.011111111111111117,0.03333333333333335,completo_pred,rf,columna
+tex_lbp_p16r2_entropia__peripapilar,1,-0.01333333333333334,0.03610683735393762,completo_pred,rf,columna
+tex_lbp_p8r1_uniformidad__fov,1,-0.015555555555555562,0.038554114606438844,completo_pred,rf,columna
+tex_lbp_p8r1_uniformidad__peripapilar,1,-0.015555555555555562,0.038554114606438844,completo_pred,rf,columna
+tex_lbp_p8r1_uniformidad__periferia,1,-0.015555555555555562,0.038554114606438844,completo_pred,rf,columna
+tex_lbp_p8r1_entropia__fov,1,-0.017777777777777785,0.04073400617738526,completo_pred,rf,columna
