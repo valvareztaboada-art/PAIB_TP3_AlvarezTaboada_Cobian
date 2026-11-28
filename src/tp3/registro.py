@@ -135,6 +135,26 @@ def _celda(v):
     return v
 
 
+def _conteos_por_clase(metricas):
+    """{'fondo': n, 'vaso': n} evaluados, desde tp/fn/fp/tn de una o varias imágenes."""
+    ms = [m for m in metricas if all(k in m for k in ("tp", "fn", "fp", "tn"))]
+    if not ms:
+        return None
+    return dict(fondo=int(sum(m["fp"] + m["tn"] for m in ms)), vaso=int(sum(m["tp"] + m["fn"] for m in ms)))
+
+
+def completar_segmentacion(cfg, por_imagen):
+    cfg = dict(cfg)
+    campo = "n_por_clase_test" if "test" in str(cfg.get("conjunto_evaluado", "")).lower() else "n_por_clase_val"
+    if not cfg.get(campo):
+        n = _conteos_por_clase(por_imagen)
+        if n:
+            cfg[campo] = n
+    if not cfg.get("postproceso") and cfg.get("umbral") not in (None, ""):
+        cfg["postproceso"] = dict(umbral=cfg["umbral"], limpieza="ninguna")
+    return cfg
+
+
 def filas_segmentacion(cfg, por_imagen, grupos=True):
     """Filas del CSV para un experimento de segmentación.
 
@@ -142,7 +162,12 @@ def filas_segmentacion(cfg, por_imagen, grupos=True):
     metricas.metricas_segmentacion más imagen_id/grupo; claves extra van a metricas_extra).
     Agrega filas AGREGADO con media y desvío entre imágenes: grupo 'todos' y, si
     `grupos`, una por grupo diagnóstico.
+
+    Si la configuración no trae los píxeles evaluados por clase, se completan con los conteos
+    TP/FN/FP/TN (n_por_clase_test si el conjunto evaluado es test, n_por_clase_val si no), y un
+    umbral sin limpieza queda registrado como postproceso. No cambian el experimento_id.
     """
+    cfg = completar_segmentacion(cfg, por_imagen)
     filas = []
     for m in por_imagen:
         fila = dict(cfg)

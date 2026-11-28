@@ -45,8 +45,17 @@ ML y DL los usan iguales. El de 3 imágenes (01_h, 05_g, 11_dr) es el que se us�
 - Escalado, selección de features y PCA van dentro de un `sklearn.Pipeline`: se ajustan sólo con
   train y se aplican igual a validación y test.
 - Hiperparámetros, umbral y limpieza morfológica se eligen en validación (Act. 3).
-- Las imágenes de test no se usaron en ningún cálculo de las Act. 1–3 (las features y muestras se
-  calcularon sólo para las 36 de desarrollo). El widget avisa si se mira una imagen de test.
+- Ningún modelo se entrenó, se ajustó ni se evaluó con imágenes de test en las Act. 1–4. Las
+  features y muestras de píxeles se calcularon sólo para las 36 de desarrollo. El widget avisa si
+  se mira una imagen de test.
+- Los análisis descriptivos de la Act. 1 (contraste por canal, calibre, desbalance, iluminación) se
+  calcularon sobre las 45 imágenes, antes de fijar el split. Son propiedades de la base, no
+  desempeño de un modelo, y las decisiones no cambian si se excluye el test: con las 36 de
+  desarrollo, el verde sigue siendo el canal de mayor CNR en 36 de 36 imágenes (0,73 ± 0,17) y ×2
+  conserva el 98,3 % de los vasos de ≤ 3 px (peor imagen 93,4 %).
+- En la Act. 4 se calcularon descriptores y máscaras predichas también para las 9 de test (con el
+  segmentador final, que no las vio), para usarlos en la Act. 7. No intervinieron en ninguna
+  decisión: escalado, selección, hiperparámetros y elección del modelo usan sólo las 36.
 - Cada fila de `resultados/resultados_tp3.csv` guarda la semilla, el hash del split y qué imágenes
   hay en cada conjunto (`esquema_split`).
 

@@ -150,7 +150,8 @@ def evaluar_en_validacion(modelo, familia, hiper, Xt, yt, origen, guardar_como=N
         clases=["fondo", "vaso"], n_por_clase_train=dict(fondo=int((yt == 0).sum()), vaso=int((yt == 1).sum())),
         features=nombres, n_features=len(nombres), escalado=sg.escalado(familia), seleccion_features="ninguna",
         modelo=sg.NOMBRES[familia], hiperparametros=hiper, umbral=umbral,
-        tiempo_entrenamiento_s=round(t_fit, 2), observaciones=origen, **(columnas_extra or {}))
+        tiempo_entrenamiento_s=round(t_fit, 2), observaciones=origen,
+        **{"tratamiento_desbalance": "muestreo balanceado 1:1", **(columnas_extra or {})})
     registro.registrar(registro.filas_segmentacion(cfg, por_imagen))
     if guardar_como:
         sg.guardar(modelo, guardar_como, dict(
@@ -347,6 +348,9 @@ class SeccionSegmentarML:
             dice = meta.get("metricas_val", {}).get("dice")
             self.modelo.addItem(f"{meta.get('modelo', n)} · {meta.get('entrenamiento', '')}"
                                 + (f" · Dice val {dice:.3f}" if dice is not None else ""), n)
+        k = self.modelo.findData("ml_seg_rf")  # el mejor de la Act. 3 y el más rápido
+        if k >= 0:
+            self.modelo.setCurrentIndex(k)
 
     def segmentar(self):
         try:

@@ -12,6 +12,31 @@ pixi run act4-descriptores      # descriptores por imagen y comparación GT vs p
 pixi run act4-clasificacion     # CV anidada, importancia, modelos finales (~35 min)
 ```
 
+## Secuencia de decisiones
+
+| | |
+|---|---|
+| ¿Qué quiero decidir? | Si la retina es sana, con glaucoma o con retinopatía diabética |
+| Unidad de muestra | Imagen (= sujeto) |
+| X | 104 descriptores por imagen: 24 vasculares (desde el gold standard o desde la segmentación predicha) y 80 de textura, en 4 ROIs |
+| y | Grupo de HRF según el sufijo del archivo (`_h`, `_g`, `_dr`) |
+| Split | 36 imágenes de desarrollo en los 5 folds estratificados del split (Act. 2); test reservado |
+| Modelos | k-NN, SVM y Random Forest (más un Dummy) dentro de un `Pipeline`, con CV anidada |
+| Evaluación | Accuracy balanceada, matriz de confusión y métricas por clase fuera de fold; media y desvío entre folds y entre 11 particiones |
+| ¿Generaliza? | Train ~1,0 contra validación ~0,6: memoriza; ver la sección 4 |
+
+**Orden de las operaciones:**
+1. Segmentación fuera de fold (Act. 3).
+2. Esqueleto y medidas por ROI, y textura sobre la imagen.
+3. Dentro de cada fold de entrenamiento: imputación → escalado → selección (SelectKBest) →
+   clasificador.
+
+La imputación va primero porque el escalado y la prueba F no admiten valores faltantes. Una ROI sin
+ramas de ≥ 10 px no tiene tortuosidad: no pasó en estas 45 imágenes, pero puede pasar con una imagen
+degradada (Act. 8). El escalado va antes de la selección y del clasificador
+porque k-NN y SVM dependen de las distancias. La selección va dentro del fold porque, con p ≫ n,
+elegir features con todas las imágenes contamina la validación.
+
 ## 1. ROIs (`config/landmarks.csv`, `src/tp3/rois.py`, `act4_rois.png`)
 
 HRF no trae la fóvea, y en 2 imágenes los dos expertos no coinciden en el disco. La posición del

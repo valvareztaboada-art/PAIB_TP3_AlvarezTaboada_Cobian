@@ -109,6 +109,7 @@ for (conj, fam), d in por_fold.groupby(["conjunto", "familia"], sort=False):
         modelo=cl.NOMBRES[fam], hiperparametros=dict(grilla=str(cl.grilla(fam, matrices[conj][0].shape[1])),
                                                     por_fold=list(d0.hiperparametros)),
         tratamiento_desbalance="clases balanceadas (12/12/12); folds estratificados",
+        tiempo_entrenamiento_s=round(float(d0.segundos.mean()), 2),  # por fold, con la búsqueda interna
         observaciones=f"Act. 4: conjunto de features '{conj}'. CV anidada (interna 3 folds, scoring accuracy "
                       "balanceada). Vasculares 'pred' desde máscaras fuera de fold.")
     metr = dict(m, acc_bal_por_fold=list(d0.accuracy_balanceada), acc_train_por_fold=list(d0.accuracy_train),

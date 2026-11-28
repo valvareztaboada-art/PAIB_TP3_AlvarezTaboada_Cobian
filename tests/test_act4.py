@@ -74,3 +74,14 @@ def test_quitar_filas_del_registro(tmp_path):
     registro.registrar([dict(registro.config(tarea="segmentacion", observaciones="otro"), imagen_id="c")], ruta)
     assert registro.quitar(lambda f: f["observaciones"].startswith("Act. 4"), ruta) == 2
     assert list(registro.leer(ruta).imagen_id) == ["c"]
+
+
+def test_completar_segmentacion_cuenta_pixeles_evaluados():
+    from tp3 import registro
+
+    ims = [dict(imagen_id="a", tp=3, fn=1, fp=2, tn=10), dict(imagen_id="b", tp=1, fn=0, fp=0, tn=5)]
+    c = registro.completar_segmentacion(dict(conjunto_evaluado="validacion", umbral=0.5), ims)
+    assert c["n_por_clase_val"] == dict(fondo=17, vaso=5)
+    assert c["postproceso"] == dict(umbral=0.5, limpieza="ninguna")
+    t = registro.completar_segmentacion(dict(conjunto_evaluado="test", postproceso={"x": 1}), ims)
+    assert "n_por_clase_test" in t and t["postproceso"] == {"x": 1}
