@@ -434,3 +434,12 @@ multiplican por ~2 **[verificar escala]**.
   `data/procesado/f2/act3/mapas/<familia>/<id>.npy` (float16) para la comparación de la Act. 7;
   `tp3.ml.segmentacion.cargar("ml_seg_rf")` + `predecir_mapa` para test y degradaciones (Act. 8).
 - Trazos (Victoria): gruesos Dice ~0,52 (ruido de etiqueta); finos k-NN 0,60 / RF 0,55 (sesgo hacia vasos gruesos y fondo lejano). Test: se evalúa una sola vez en la Act. 7.
+
+## 11. Act. 1 completa y preparación de la Act. 4 (2026-11-27)
+
+- Preprocesamiento del TP1 comparado en validación (mismos píxeles): no se aplica (RF AUC-PR 0,846 sin
+  vs 0,832 fondo / 0,833 CLAHE / 0,820 ambos). `resultados/act1/preproceso_tp1.csv`.
+- Act. 2 documentada en `resultados/act2/` (resumen, tabla por imagen, figura del split).
+- `config/landmarks.csv`: disco de los expertos + fóvea propuesta (mediana 2,45 diámetros de disco del
+  disco). Revisión manual en Datos › Disco óptico y fóvea (Victoria). Sospechosas: 02_g, 02_dr (disco),
+  03_g, 10_g, 14_g, 13_dr (fóvea).

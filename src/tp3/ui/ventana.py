@@ -94,6 +94,10 @@ def crear_ventana(show=True):
 
     base_hrf = SeccionBaseHRF(viewer, informar)
 
+    from tp3.ui.landmarks_ui import SeccionLandmarks
+
+    landmarks_ui = SeccionLandmarks(viewer, informar)
+
     from tp3.ui.ml_seg import SeccionEntrenarML, SeccionFeatureMaps, SeccionSegmentarML, SeccionTrazos
 
     feature_maps = SeccionFeatureMaps(viewer, informar)
@@ -113,6 +117,7 @@ def crear_ventana(show=True):
     paginas = [
         ("Datos", "Datos y regiones", [
             ("Base HRF", base_hrf.widget),
+            ("Disco óptico y fóvea (para la Act. 4)", landmarks_ui.widget),
             ("Pool de retinas (conjunto externo)", _boton("Cargar las 13 retinas de los TPs anteriores", _cargar_pool)),
             ("ROIs de medición", s["rois"]),
         ]),
@@ -165,5 +170,5 @@ def crear_ventana(show=True):
     # Referencias a las herramientas: mantienen vivos los métodos conectados a sus botones.
     viewer.window._herramientas_tp3 = dict(descriptores=descriptores, segmentacion=segmentacion, base_hrf=base_hrf,
                                            feature_maps=feature_maps, seg_ml=seg_ml, trazos=trazos,
-                                           entrenar_ml=entrenar_ml)
+                                           entrenar_ml=entrenar_ml, landmarks=landmarks_ui)
     return viewer, solapas

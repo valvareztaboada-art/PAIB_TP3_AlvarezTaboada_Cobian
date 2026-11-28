@@ -47,7 +47,7 @@ nunca se trabaja con una versión desactualizada.
 ```powershell
 pixi run test                   # pruebas automatizadas
 pixi run check-tp3              # entorno y módulos del proyecto
-pixi run splits                 # rehace config/splits.json (semilla 42) y lo valida
+pixi run splits                 # Act. 2: config/splits.json (semilla 42), tabla y figura del split
 pixi run act1-analisis          # Act. 1: contraste por canal, calibre y submuestreo -> resultados/act1/
 pixi run preprocesar --forzar   # regenera todas las imágenes preprocesadas y desbalance.csv
 pixi run act1-figuras           # figuras de la Act. 1 -> resultados/act1/
@@ -59,6 +59,9 @@ pixi run act3-no-supervisado    # Act. 3: k-means y GMM como referencia
 pixi run act3-anotacion         # Act. 3 y 2: curva de anotación y experimento de leakage
 pixi run act2-leakage-vecinos   # Act. 2: leakage con bloques de píxeles vecinos
 pixi run act3-figuras           # figuras de la Act. 3 -> resultados/act3/
+pixi run act3-trazos            # Act. 3: k-NN / SVM / RF entrenados con los trazos guardados
+pixi run act1-preproceso-tp1    # Act. 1: ¿conviene la corrección de fondo / CLAHE del TP1? (~15 min)
+pixi run landmarks              # Act. 4: disco (expertos) y fóvea propuesta -> config/landmarks.csv
 ```
 
 `pixi run manifest` rehace `data/manifest.csv` a partir de los archivos presentes; sólo tiene
@@ -69,6 +72,11 @@ sentido si cambia la base, porque es la referencia contra la que se verifica la 
 Las decisiones y los números que las justifican están en
 [`resultados/act1/resumen.md`](resultados/act1/resumen.md); los parámetros vigentes, en
 `config/preproceso.json`.
+
+## División de los datos y leakage (Act. 2)
+
+Decisiones, tabla por imagen, figura y experimentos de leakage en
+[`resultados/act2/resumen.md`](resultados/act2/resumen.md).
 
 ## Segmentación con ML clásico (Act. 3)
 

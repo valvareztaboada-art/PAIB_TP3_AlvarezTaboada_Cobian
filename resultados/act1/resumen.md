@@ -78,8 +78,29 @@ iluminación global entre retinas sin que el disco óptico o píxeles saturados 
 Fuera del FOV se copia el valor del píxel del FOV más cercano, para que los filtros no respondan
 al borde negro del campo.
 
-La corrección de fondo y CLAHE (procesamiento del TP1) **no** se aplican por defecto: se comparan
-en validación en la Act. 3, sobre esta misma salida.
+### Preprocesamiento del TP1: no se aplica (`preproceso_tp1.csv`, `act1_preproceso_tp1.png`)
+
+Se comparó en validación, con los mejores Random Forest y k-NN de la Act. 3 y **exactamente los
+mismos píxeles** de entrenamiento y validación, la imagen base contra tres variantes con los
+parámetros del TP1 (Retina6) llevados a la resolución de trabajo (×1,75): corrección de fondo con
+gaussiano σ = 105 px por resta, CLAHE con mosaico de 112 px y límite 0,01, y ambas en ese orden.
+`pixi run act1-preproceso-tp1`.
+
+| Variante | RF AUC-PR | RF Dice | k-NN AUC-PR | k-NN Dice |
+|---|---|---|---|---|
+| **Sin preprocesamiento del TP1** | **0,846** | **0,770** | **0,823** | **0,755** |
+| Corrección de fondo | 0,832 | 0,756 | 0,814 | 0,745 |
+| CLAHE | 0,833 | 0,757 | 0,812 | 0,748 |
+| Corrección de fondo + CLAHE | 0,820 | 0,750 | 0,802 | 0,740 |
+
+Las tres variantes empeoran levemente y combinarlas empeora más. Interpretación (hipótesis, no
+verificada por separado): las features más importantes (LoG, DoG, Hessiana, gradiente; Act. 3) ya
+son filtros pasa-banda que ignoran el fondo de variación lenta, y la normalización por percentiles
+ya iguala el contraste global entre retinas, así que la corrección no agrega información; en cambio
+puede introducir artefactos (el gaussiano grande se contamina con el disco óptico, muy brillante) y
+CLAHE amplifica también el ruido y la textura fina del fondo, que se parece a vasos finos. Las imágenes de HRF son
+de buena calidad: estas correcciones tienen sentido para las imágenes degradadas de la Act. 8
+(donde se evalúa con y sin el preprocesamiento del TP1), no para entrenar.
 
 ## Desbalance de clases (resolución de trabajo, `desbalance.csv`, `act1_desbalance.png`)
 

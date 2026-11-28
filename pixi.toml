@@ -26,6 +26,8 @@ act3-anotacion = "python scripts/11_act3_anotacion_leakage.py"
 act3-figuras = "python scripts/12_act3_figuras.py"
 act2-leakage-vecinos = "python scripts/13_act2_leakage_vecinos.py"
 act3-trazos = "python scripts/14_act3_trazos.py"
+act1-preproceso-tp1 = "python scripts/15_act1_preproceso_tp1.py"
+landmarks = "python scripts/16_landmarks.py"
 test = "python -m pytest tests -q"
 
 # Chequeos principales para clase

@@ -4,7 +4,10 @@
     "canal": "verde",
     "factor": 2,
     "umbral_gt": 0.5,
-    "percentiles": [1.0, 99.0],
+    "percentiles": [
+      1.0,
+      99.0
+    ],
     "relleno_fuera_fov": "vecino_mas_cercano",
     "erosion_fov_muestreo_px": 3
   },
@@ -14,7 +17,7 @@
     "umbral_gt": "Fracción de área ≥ 0,5. A ×2 la fracción sólo toma valores 0, ¼, ½, ¾ y 1, por lo que 0,3 y 0,5 dan la misma máscara.",
     "percentiles": "Normalización robusta por imagen dentro del FOV: iguala ganancia e iluminación global entre retinas sin que el disco óptico o píxeles saturados fijen la escala.",
     "relleno_fuera_fov": "Evita que Gauss, gradiente, LoG o Gabor respondan al borde negro del campo de visión.",
-    "erosion_fov_muestreo_px": "Sólo para muestrear píxeles de entrenamiento lejos del borde del campo (a revisar en Act. 3). Las métricas usan el FOV sin erosionar."
+    "erosion_fov_muestreo_px": "Sólo para muestrear píxeles de entrenamiento lejos del borde del campo (se pierde el 1,0 % del FOV); valor fijo, no optimizado. Las métricas usan el FOV sin erosionar."
   },
-  "opcionales_a_validar": "Corrección de fondo (kernel gaussiano grande, resta) y CLAHE no se aplican en la caché: se comparan en validación en la Act. 3."
+  "preprocesamiento_tp1": "No se aplica. Comparado en validación con los mismos píxeles (RF y k-NN): corrección de fondo (σ = 105 px, resta), CLAHE (mosaico 112 px, límite 0,01) y ambas empeoran el AUC-PR (RF 0,846 -> 0,832 / 0,833 / 0,820). resultados/act1/preproceso_tp1.csv. Se usa en la Act. 8 para corregir imágenes degradadas."
 }

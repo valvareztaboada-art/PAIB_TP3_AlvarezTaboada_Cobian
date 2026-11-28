@@ -101,6 +101,37 @@ def erosionar_fov(fov, radio):
 
 
 # ------------------------------------------------------------------
+# Preprocesamiento del TP1 como opción (se decide en validación)
+# ------------------------------------------------------------------
+#
+# Parámetros del TP1 (Retina6) medidos a la escala del pool (≈ HRF nativo / 3,5),
+# llevados a la resolución de trabajo (×2): factor 3,5 / 2 = 1,75.
+PARAMETROS_TP1 = dict(sigma_fondo_px=105, modo_fondo="Resta", mosaico_clahe_px=112, limite_clahe=0.01)
+VARIANTES_TP1 = ("sin preproceso TP1", "corrección de fondo", "CLAHE", "corrección de fondo + CLAHE")
+
+
+def aplicar_tp1(img, fov, variante, parametros=PARAMETROS_TP1):
+    """Aplica corrección de fondo y/o CLAHE del TP1 a la imagen preprocesada y vuelve a normalizar.
+
+    Orden (como en el TP1): fondo antes que CLAHE, porque realzar primero amplifica el propio
+    gradiente de iluminación. Después se renormaliza por percentiles dentro del FOV y se
+    rellena fuera del FOV, igual que la imagen base.
+    """
+    from tp1 import core
+
+    if variante == VARIANTES_TP1[0]:
+        return img
+    out = np.asarray(img, np.float64)
+    if "fondo" in variante:
+        out, _ = core.fondo_kernel_grande(out, sigma=parametros["sigma_fondo_px"], modo=parametros["modo_fondo"])
+    if "CLAHE" in variante:
+        out = core.realce_clahe(out, tamano_mosaico=parametros["mosaico_clahe_px"],
+                                limite_contraste=parametros["limite_clahe"])
+    out, _ = normalizar(out, fov, POR_DEFECTO["percentiles"])
+    return rellenar_fuera_fov(out, fov).astype(np.float32)
+
+
+# ------------------------------------------------------------------
 # Configuración
 # ------------------------------------------------------------------
 
