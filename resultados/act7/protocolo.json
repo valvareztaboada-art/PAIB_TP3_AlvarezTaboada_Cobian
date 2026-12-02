@@ -1,0 +1,104 @@
+{
+  "hash_split": "2bff0994171d",
+  "test": [
+    "01_g",
+    "03_dr",
+    "07_dr",
+    "07_h",
+    "08_h",
+    "09_g",
+    "10_dr",
+    "10_h",
+    "14_g"
+  ],
+  "version": 1,
+  "dispositivo": "cpu",
+  "segmentacion": [
+    "ml_seg_rf",
+    "dl_seg_base"
+  ],
+  "clasificacion": [
+    "ml_clf_svm",
+    "resnet18"
+  ],
+  "preproceso": {
+    "descripcion": "Preprocesamiento común de HRF para ML clásico y Deep Learning (Act. 1). Orden: canal -> submuestreo -> normalización en el FOV -> relleno fuera del FOV. Evidencia en resultados/act1/.",
+    "parametros": {
+      "canal": "verde",
+      "factor": 2,
+      "umbral_gt": 0.5,
+      "percentiles": [
+        1.0,
+        99.0
+      ],
+      "relleno_fuera_fov": "vecino_mas_cercano",
+      "erosion_fov_muestreo_px": 3
+    },
+    "justificacion": {
+      "canal": "Mayor contraste vaso/fondo local: CNR 0,72 ± 0,16 (verde) vs 0,42 (gris), 0,10 (azul), 0,09 (rojo); el verde es el máximo en las 45 imágenes (contraste_canales.csv).",
+      "factor": "A ×2 se conserva el 98,4 % (peor imagen 93,4 %) del esqueleto de los vasos de ≤3 px nativos y el 99,0 % de la longitud total; a ×3 se pierde un tercio de los vasos finos (66,6 %, peor 43,9 %) y la red se fragmenta (mediana ×31 componentes vs ×1,9). Resolución de trabajo 1752 × 1168 px (submuestreo.csv).",
+      "umbral_gt": "Fracción de área ≥ 0,5. A ×2 la fracción sólo toma valores 0, ¼, ½, ¾ y 1, por lo que 0,3 y 0,5 dan la misma máscara.",
+      "percentiles": "Normalización robusta por imagen dentro del FOV: iguala ganancia e iluminación global entre retinas sin que el disco óptico o píxeles saturados fijen la escala.",
+      "relleno_fuera_fov": "Evita que Gauss, gradiente, LoG o Gabor respondan al borde negro del campo de visión.",
+      "erosion_fov_muestreo_px": "Sólo para muestrear píxeles de entrenamiento lejos del borde del campo (se pierde el 1,0 % del FOV); valor fijo, no optimizado. Las métricas usan el FOV sin erosionar."
+    },
+    "preprocesamiento_tp1": "No se aplica. Motivación para probarlo: HRF tiene desnivel de iluminación centro-periferia (0,29 del rango, mayor que la Retina6 del TP1, 0,20; resultados/act1/iluminacion.csv). Comparado en validación con los mismos píxeles (RF y k-NN): corrección de fondo (σ = 105 px, resta), CLAHE (mosaico 112 px, límite 0,01) y ambas empeoran el AUC-PR (RF 0,846 -> 0,832 / 0,833 / 0,820). resultados/act1/preproceso_tp1.csv. Se usa en la Act. 8 para corregir imágenes degradadas."
+  },
+  "postproceso": {
+    "dl_seg_base": {
+      "umbral": 0.587,
+      "apertura": 0,
+      "cierre": 0,
+      "min_objeto": 0
+    },
+    "dl_seg_aumento": {
+      "umbral": 0.44,
+      "apertura": 0,
+      "cierre": 0,
+      "min_objeto": 30
+    },
+    "dl_seg_n3": {
+      "umbral": 0.657,
+      "apertura": 0,
+      "cierre": 0,
+      "min_objeto": 100
+    },
+    "dl_seg_n6": {
+      "umbral": 0.604,
+      "apertura": 0,
+      "cierre": 0,
+      "min_objeto": 100
+    },
+    "dl_seg_n10": {
+      "umbral": 0.73,
+      "apertura": 0,
+      "cierre": 0,
+      "min_objeto": 100
+    },
+    "ml_seg_rf": {
+      "umbral": 0.756,
+      "apertura": 0,
+      "cierre": 1,
+      "min_objeto": 100
+    },
+    "ml_seg_rf_n3": {
+      "umbral": 0.761,
+      "apertura": 0,
+      "cierre": 0,
+      "min_objeto": 100
+    },
+    "ml_seg_rf_n6": {
+      "umbral": 0.737,
+      "apertura": 0,
+      "cierre": 0,
+      "min_objeto": 100
+    },
+    "ml_seg_rf_n10": {
+      "umbral": 0.766,
+      "apertura": 0,
+      "cierre": 0,
+      "min_objeto": 100
+    }
+  },
+  "firma": "c6fd8336d7171909"
+}

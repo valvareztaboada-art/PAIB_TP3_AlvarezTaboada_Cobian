@@ -1,0 +1,102 @@
+{
+  "ml_clf_svm": {
+    "matriz": [
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ]
+    ],
+    "clases": [
+      "sano",
+      "glaucoma",
+      "rd"
+    ],
+    "por_clase": {
+      "sano": {
+        "sensibilidad": 0.0,
+        "especificidad": 0.8333333333333334,
+        "precision": 0.0,
+        "f1": 0.0,
+        "soporte": 3
+      },
+      "glaucoma": {
+        "sensibilidad": 0.6666666666666666,
+        "especificidad": 0.6666666666666666,
+        "precision": 0.5,
+        "f1": 0.5714285714285715,
+        "soporte": 3
+      },
+      "rd": {
+        "sensibilidad": 0.6666666666666666,
+        "especificidad": 0.6666666666666666,
+        "precision": 0.5,
+        "f1": 0.5714285714285715,
+        "soporte": 3
+      }
+    },
+    "accuracy": 0.4444444444444444,
+    "accuracy_balanceada": 0.4444444444444444,
+    "f1_macro": 0.380952380952381
+  },
+  "dl_clf_resnet18": {
+    "matriz": [
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        2
+      ]
+    ],
+    "clases": [
+      "sano",
+      "glaucoma",
+      "rd"
+    ],
+    "por_clase": {
+      "sano": {
+        "sensibilidad": 0.6666666666666666,
+        "especificidad": 0.5,
+        "precision": 0.4,
+        "f1": 0.5,
+        "soporte": 3
+      },
+      "glaucoma": {
+        "sensibilidad": 0.3333333333333333,
+        "especificidad": 0.8333333333333334,
+        "precision": 0.5,
+        "f1": 0.4,
+        "soporte": 3
+      },
+      "rd": {
+        "sensibilidad": 0.6666666666666666,
+        "especificidad": 1.0,
+        "precision": 1.0,
+        "f1": 0.8,
+        "soporte": 3
+      }
+    },
+    "accuracy": 0.5555555555555556,
+    "accuracy_balanceada": 0.5555555555555555,
+    "f1_macro": 0.5666666666666668
+  }
+}

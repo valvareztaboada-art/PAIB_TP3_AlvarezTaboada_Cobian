@@ -26,7 +26,7 @@ def grupo_de(id_imagen):
 def listar_ids(carpeta=None):
     """Los 45 identificadores ordenados por grupo y número."""
     carpeta = carpeta or rutas.HRF_IMAGENES
-    ids = [p.stem for p in carpeta.iterdir() if p.suffix.lower() in (".jpg", ".jpeg")]
+    ids = {p.stem for p in carpeta.iterdir() if p.suffix.lower() in (".jpg", ".jpeg")}
     orden = {s: i for i, s in enumerate(SUFIJO_A_CLASE)}
     return sorted(ids, key=lambda i: (orden[i.split("_", 1)[1]], int(i.split("_")[0])))
 

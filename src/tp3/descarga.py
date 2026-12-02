@@ -86,7 +86,15 @@ def asegurar_hrf(informar=print):
         zip_path = descargar("all.zip", CARPETA_ZIP / "all.zip", informar)
         informar("Descomprimiendo all.zip en data/HRF/raw ...")
         with zipfile.ZipFile(zip_path) as z:
-            z.extractall(rutas.HRF_RAW)
+            for item in z.infolist():
+                if item.is_dir():
+                    continue
+                # HRF contiene .JPG y .jpg. El manifiesto usa extensiones
+                # minúsculas, también en Linux (Colab).
+                destino = rutas.HRF_RAW / item.filename.lower()
+                destino.parent.mkdir(parents=True, exist_ok=True)
+                with z.open(item) as origen, destino.open("wb") as salida:
+                    shutil.copyfileobj(origen, salida)
     if any("optic_disk_centers" in p for p in verificar_hrf()):
         descargar("optic_disk_centers.xls", rutas.HRF_DISCO_XLS, informar)
     problemas = verificar_hrf()
