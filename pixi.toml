@@ -32,6 +32,9 @@ act1-iluminacion = "python scripts/17_act1_diagnostico_iluminacion.py"
 act4-mascaras = "python scripts/18_act4_mascaras.py"
 act4-descriptores = "python scripts/19_act4_descriptores.py"
 act4-clasificacion = "python scripts/20_act4_clasificacion.py"
+act5-6-entrenar = "python scripts/21_act5_6_entrenar.py"
+act7-preparar-rf = "python scripts/22_act7_8_evaluar.py --preparar-rf"
+act7-8-evaluar = "python scripts/22_act7_8_evaluar.py"
 test = "python -m pytest tests -q"
 
 # Chequeos principales para clase
@@ -58,7 +61,7 @@ python = ">=3.10,<3.11"
 # napari moderno pero sin saltar a cambios mayores de la serie 0.6
 napari = ">=0.5,<0.6"
 
-# Backend Qt multiplataforma. PySide6 resolvió correctamente en tu entorno.
+# Backend Qt multiplataforma: PySide6 y QtPy.
 pyside6 = ">=6,<7"
 qtpy = "*"
 
@@ -96,7 +99,7 @@ simpleitk = "*"
 napari-matplotlib = "*"
 napari-crop = "*"
 
-# ML / DL: se mantienen porque los necesitás para los widgets de modelos, U-Net/Grad-CAM/YOLO.
+# ML / DL: dependencias de los widgets de modelos, U-Net/Grad-CAM/YOLO.
 # En conda-forge el paquete se llama pytorch, pero en Python se importa como torch.
 pytorch = ">=2,<3"
 torchvision = ">=0.17,<1"

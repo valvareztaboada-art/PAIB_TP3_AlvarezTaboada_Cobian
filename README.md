@@ -185,3 +185,20 @@ Python 3.10 con napari 0.5, PySide6, scikit-learn y PyTorch, fijado en `pixi.tom
   GLSZM, GLDM y NGTDM quedan sin calcular (NaN).
 - Los modelos de Deep Learning se entrenan con GPU fuera del widget; el widget carga los pesos
   para la inferencia.
+
+## Actividades 5 a 8
+
+El cuaderno `notebooks/Entrenar_TP3_Colab.ipynb` prepara HRF y entrena las variantes
+sobre el conjunto de desarrollo con GPU. El ZIP que exporta incluye pesos `.pt`,
+configuración `.json`, curvas y resultados de validación. La tarea
+`pixi run act7-8-evaluar` realiza la evaluación final con esos archivos en el
+repositorio local.
+El paquete contiene los RF de 3, 6 y 10 imágenes, calibrados en validación.
+`pixi run act7-preparar-rf` verifica los archivos o los regenera usando sólo
+train y validación.
+
+Napari carga los pesos entrenados desde **Segmentar → Deep Learning (U-Net)** y
+**Clasificar → Deep Learning (CNN)**. Las secciones de **Resultados** muestran
+overlays, mapas de incertidumbre, comparación cuantitativa y predicciones en el
+pool del TP1. Las decisiones metodológicas están en
+`resultados/ACT5_A_8_METODO.md`.

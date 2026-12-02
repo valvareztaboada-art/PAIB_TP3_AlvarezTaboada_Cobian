@@ -1,0 +1,112 @@
+{
+  "mejor": "resnet18",
+  "hash_split": "2bff0994171d",
+  "comparacion": [
+    {
+      "familia": "chica",
+      "bal_fold_media": 0.4,
+      "bal_fold_desvio": 0.14907119849998599,
+      "matriz": [
+        [
+          3,
+          6,
+          3
+        ],
+        [
+          6,
+          3,
+          3
+        ],
+        [
+          0,
+          4,
+          8
+        ]
+      ],
+      "clases": [
+        "sano",
+        "glaucoma",
+        "rd"
+      ],
+      "por_clase": {
+        "sano": {
+          "sensibilidad": 0.25,
+          "especificidad": 0.75,
+          "precision": 0.3333333333333333,
+          "f1": 0.28571428571428575,
+          "soporte": 12
+        },
+        "glaucoma": {
+          "sensibilidad": 0.25,
+          "especificidad": 0.5833333333333334,
+          "precision": 0.23076923076923078,
+          "f1": 0.24000000000000002,
+          "soporte": 12
+        },
+        "rd": {
+          "sensibilidad": 0.6666666666666666,
+          "especificidad": 0.75,
+          "precision": 0.5714285714285714,
+          "f1": 0.6153846153846153,
+          "soporte": 12
+        }
+      },
+      "accuracy": 0.3888888888888889,
+      "accuracy_balanceada": 0.38888888888888884,
+      "f1_macro": 0.3803663003663004
+    },
+    {
+      "familia": "resnet18",
+      "bal_fold_media": 0.8444444444444444,
+      "bal_fold_desvio": 0.10686324478706304,
+      "matriz": [
+        [
+          8,
+          4,
+          0
+        ],
+        [
+          0,
+          12,
+          0
+        ],
+        [
+          1,
+          1,
+          10
+        ]
+      ],
+      "clases": [
+        "sano",
+        "glaucoma",
+        "rd"
+      ],
+      "por_clase": {
+        "sano": {
+          "sensibilidad": 0.6666666666666666,
+          "especificidad": 0.9583333333333334,
+          "precision": 0.8888888888888888,
+          "f1": 0.761904761904762,
+          "soporte": 12
+        },
+        "glaucoma": {
+          "sensibilidad": 1.0,
+          "especificidad": 0.7916666666666666,
+          "precision": 0.7058823529411765,
+          "f1": 0.8275862068965517,
+          "soporte": 12
+        },
+        "rd": {
+          "sensibilidad": 0.8333333333333334,
+          "especificidad": 1.0,
+          "precision": 1.0,
+          "f1": 0.9090909090909091,
+          "soporte": 12
+        }
+      },
+      "accuracy": 0.8333333333333334,
+      "accuracy_balanceada": 0.8333333333333334,
+      "f1_macro": 0.8328606259640742
+    }
+  ]
+}

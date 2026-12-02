@@ -12,7 +12,7 @@ Cada solapa reúne herramientas por la tarea que resuelven. Todas trabajan
 sobre las capas cargadas en el visor (imágenes HRF, pool o resultados
 intermedios). El informe de texto queda fijo debajo del visor.
 
-Para agregar una herramienta nueva, reemplazar el `pendiente(...)` de su
+Para agregar una herramienta nueva, actualizar la entrada correspondiente de su
 sección por el widget correspondiente.
 """
 
@@ -72,7 +72,7 @@ def crear_ventana(show=True):
     import napari
     from qtpy.QtWidgets import QTabWidget
 
-    from tp3.ui.secciones import pagina, pendiente
+    from tp3.ui.secciones import pagina
 
     viewer = napari.Viewer(title="PAIByB · TP3 · Alvarez Taboada / Cobián", show=show)
 
@@ -117,6 +117,10 @@ def crear_ventana(show=True):
         except Exception as e:  # noqa: BLE001
             informar(f"POOL DE RETINAS · ERROR\n{e}")
 
+    from tp3.ui.deep_learning import HerramientasDL
+
+    dl = HerramientasDL(viewer, informar)
+
     solapas = QTabWidget()
     solapas.setUsesScrollButtons(True)
     paginas = [
@@ -139,7 +143,7 @@ def crear_ventana(show=True):
             ("Artefactos periódicos (notch)", s["notch"]),
             ("Corrección de fondo", s["fondo"]),
             ("Realce", s["realce"]),
-            ("Degradaciones controladas", pendiente("ruido, artefacto periódico, desenfoque e iluminación no uniforme con parámetros documentados (Act. 8).")),
+            ("Degradaciones controladas", dl.deg),
         ]),
         ("Descriptores", "Descriptores y feature maps", [
             ("Descriptores por ROI", descriptores.widget),
@@ -151,17 +155,17 @@ def crear_ventana(show=True):
             ("ML clásico · aplicar un modelo", seg_ml.widget),
             ("ML clásico · entrenar y comparar k-NN, SVM y Random Forest", entrenar_ml.widget),
             ("ML clásico · entrenamiento con trazos", trazos.widget),
-            ("Deep Learning (U-Net)", pendiente("carga de pesos, inferencia por parches, probabilidad y máscara final (Act. 5).")),
+            ("Deep Learning (U-Net)", dl.seg),
         ]),
         ("Clasificar", "Clasificación sano / glaucoma / RD", [
             ("ML clásico (k-NN, SVM, Random Forest)", clasificar_ml.widget),
-            ("Deep Learning (CNN)", pendiente("CNN desde cero y preentrenada, mapas de activación (Act. 6).")),
+            ("Deep Learning (CNN)", dl.clf),
         ]),
         ("Resultados", "Registro, resultados y comparación", [
             ("Registro del pipeline y CSV", s["registro"]),
             ("Archivos de resultados", _boton("Abrir la carpeta resultados/", lambda: _abrir_carpeta(rutas.RESULTADOS))),
-            ("Comparación ML vs DL", pendiente("métricas en test, overlays TP/FP/FN, incertidumbre y eficiencia en datos (Act. 7).")),
-            ("Robustez frente a degradaciones", pendiente("tabla modelo vs degradación, con y sin preprocesamiento (Act. 8).")),
+            ("Comparación ML vs DL", dl.comp),
+            ("Robustez frente a degradaciones", dl.rob),
         ]),
     ]
     for i, (nombre, ayuda, secciones) in enumerate(paginas):
@@ -176,5 +180,5 @@ def crear_ventana(show=True):
     viewer.window._herramientas_tp3 = dict(descriptores=descriptores, segmentacion=segmentacion, base_hrf=base_hrf,
                                            feature_maps=feature_maps, seg_ml=seg_ml, trazos=trazos,
                                            entrenar_ml=entrenar_ml, landmarks=landmarks_ui,
-                                           desc_imagen=desc_imagen, clasificar_ml=clasificar_ml)
+                                           desc_imagen=desc_imagen, clasificar_ml=clasificar_ml, dl=dl)
     return viewer, solapas

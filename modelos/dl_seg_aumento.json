@@ -1,0 +1,328 @@
+{
+  "nombre": "dl_seg_aumento",
+  "red": {
+    "canales": 16,
+    "skips": true
+  },
+  "tam": 128,
+  "paso": 96,
+  "postproceso": {
+    "umbral": 0.44,
+    "apertura": 0,
+    "cierre": 0,
+    "min_objeto": 30
+  },
+  "dice_val": 0.8071882982883667,
+  "registro": {
+    "base_datos": "HRF (subconjunto de segmentación)",
+    "fecha": "2026-12-01T13:11:12",
+    "hardware": "Linux-6.6.159+-x86_64-with-glibc2.39 | x86_64 | GPU Tesla T4",
+    "version": "original",
+    "hash_split": "2bff0994171d",
+    "semilla": 42,
+    "esquema_split": {
+      "test": [
+        "01_g",
+        "03_dr",
+        "07_dr",
+        "07_h",
+        "08_h",
+        "09_g",
+        "10_dr",
+        "10_h",
+        "14_g"
+      ],
+      "folds": [
+        [
+          "02_dr",
+          "04_dr",
+          "04_g",
+          "04_h",
+          "06_h",
+          "07_g",
+          "14_h",
+          "15_dr"
+        ],
+        [
+          "01_h",
+          "03_h",
+          "05_dr",
+          "06_dr",
+          "06_g",
+          "09_h",
+          "12_g"
+        ],
+        [
+          "05_g",
+          "05_h",
+          "09_dr",
+          "11_g",
+          "12_h",
+          "14_dr",
+          "15_g"
+        ],
+        [
+          "02_g",
+          "08_g",
+          "10_g",
+          "12_dr",
+          "13_dr",
+          "13_h",
+          "15_h"
+        ],
+        [
+          "01_dr",
+          "02_h",
+          "03_g",
+          "08_dr",
+          "11_dr",
+          "11_h",
+          "13_g"
+        ]
+      ],
+      "segmentacion": {
+        "train": [
+          "01_dr",
+          "01_h",
+          "02_g",
+          "02_h",
+          "03_g",
+          "03_h",
+          "05_dr",
+          "05_g",
+          "05_h",
+          "06_dr",
+          "06_g",
+          "08_dr",
+          "08_g",
+          "09_dr",
+          "09_h",
+          "10_g",
+          "11_dr",
+          "11_g",
+          "11_h",
+          "12_dr",
+          "12_g",
+          "12_h",
+          "13_dr",
+          "13_g",
+          "13_h",
+          "14_dr",
+          "15_g",
+          "15_h"
+        ],
+        "val": [
+          "02_dr",
+          "04_dr",
+          "04_g",
+          "04_h",
+          "06_h",
+          "07_g",
+          "14_h",
+          "15_dr"
+        ]
+      }
+    },
+    "hash_preproceso": "df3d045be95d",
+    "preproceso": {
+      "canal": "verde",
+      "factor": 2,
+      "umbral_gt": 0.5,
+      "percentiles": [
+        1.0,
+        99.0
+      ],
+      "relleno_fuera_fov": "vecino_mas_cercano",
+      "erosion_fov_muestreo_px": 3
+    },
+    "modelo": "dl_seg_aumento",
+    "tarea": "segmentacion",
+    "enfoque": "Deep Learning",
+    "unidad_muestra": "parche",
+    "conjunto_evaluado": "validacion",
+    "clases": [
+      "fondo",
+      "vaso"
+    ],
+    "n_por_clase_train": {
+      "vaso": 1302833,
+      "fondo": 9474719
+    },
+    "arquitectura": "U-Net de cuatro escalas, 16 canales base y BatchNorm",
+    "hiperparametros": {
+      "red": {
+        "canales": 16,
+        "skips": true
+      },
+      "ids_train": [
+        "01_dr",
+        "01_h",
+        "02_g",
+        "02_h",
+        "03_g",
+        "03_h",
+        "05_dr",
+        "05_g",
+        "05_h",
+        "06_dr",
+        "06_g",
+        "08_dr",
+        "08_g",
+        "09_dr",
+        "09_h",
+        "10_g",
+        "11_dr",
+        "11_g",
+        "11_h",
+        "12_dr",
+        "12_g",
+        "12_h",
+        "13_dr",
+        "13_g",
+        "13_h",
+        "14_dr",
+        "15_g",
+        "15_h"
+      ],
+      "ids_val": [
+        "02_dr",
+        "04_dr",
+        "04_g",
+        "04_h",
+        "06_h",
+        "07_g",
+        "14_h",
+        "15_dr"
+      ],
+      "epocas_max": 16,
+      "lote": 16,
+      "parches": 24,
+      "tam": 128,
+      "semilla": 42,
+      "dispositivo": "cuda",
+      "split": "2bff0994171d",
+      "protocolo": 1,
+      "paso_inferencia": 96,
+      "paciencia": 4
+    },
+    "pesos_preentrenados": "ninguno",
+    "n_parametros": 482449,
+    "tamano_parche": 128,
+    "augmentation": {
+      "giros": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "reflejo": 0.5,
+      "ganancia": [
+        0.85,
+        1.15
+      ],
+      "offset": [
+        -0.06,
+        0.06
+      ],
+      "degradaciones": {
+        "gaussiano": {
+          "sigma": 0.02823529411764706
+        },
+        "impulsivo": {
+          "fraccion": 0.008
+        },
+        "periodico": {
+          "periodo": 39.1,
+          "amplitud": 0.045
+        },
+        "desenfoque": {
+          "sigma": 2.975
+        },
+        "iluminacion": {
+          "relacion_borde_centro": 0.72
+        }
+      },
+      "prob_degradacion": 0.5,
+      "fuerza_degradacion": [
+        0.5,
+        1
+      ]
+    },
+    "perdida": "BCE + Dice, dentro del FOV",
+    "ponderaciones_perdida": {
+      "BCE": 0.5,
+      "Dice": 0.5
+    },
+    "optimizador": "Adam",
+    "learning_rate": 0.001,
+    "batch_size": 16,
+    "epocas_entrenadas": 16,
+    "epoca_seleccionada": 16,
+    "umbral": 0.44,
+    "postproceso": {
+      "umbral": 0.44,
+      "apertura": 0,
+      "cierre": 0,
+      "min_objeto": 30
+    },
+    "tratamiento_desbalance": "50 % de centros de entrenamiento sobre vasos, FOV erosionado 3 px",
+    "tiempo_entrenamiento_s": 21.426046943000074,
+    "tiempo_inferencia_s": 0.1886870293750178,
+    "observaciones": "Época por pérdida de parches de validación. Umbral y limpieza en imágenes enteras.",
+    "experimento_id": "07662508c918"
+  },
+  "ajustes": {
+    "red": {
+      "canales": 16,
+      "skips": true
+    },
+    "ids_train": [
+      "01_dr",
+      "01_h",
+      "02_g",
+      "02_h",
+      "03_g",
+      "03_h",
+      "05_dr",
+      "05_g",
+      "05_h",
+      "06_dr",
+      "06_g",
+      "08_dr",
+      "08_g",
+      "09_dr",
+      "09_h",
+      "10_g",
+      "11_dr",
+      "11_g",
+      "11_h",
+      "12_dr",
+      "12_g",
+      "12_h",
+      "13_dr",
+      "13_g",
+      "13_h",
+      "14_dr",
+      "15_g",
+      "15_h"
+    ],
+    "ids_val": [
+      "02_dr",
+      "04_dr",
+      "04_g",
+      "04_h",
+      "06_h",
+      "07_g",
+      "14_h",
+      "15_dr"
+    ],
+    "epocas_max": 16,
+    "lote": 16,
+    "parches": 24,
+    "tam": 128,
+    "semilla": 42,
+    "dispositivo": "cuda",
+    "split": "2bff0994171d",
+    "protocolo": 1
+  }
+}
