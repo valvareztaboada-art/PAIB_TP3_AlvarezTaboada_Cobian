@@ -186,19 +186,146 @@ Python 3.10 con napari 0.5, PySide6, scikit-learn y PyTorch, fijado en `pixi.tom
 - Los modelos de Deep Learning se entrenan con GPU fuera del widget; el widget carga los pesos
   para la inferencia.
 
-## Actividades 5 a 8
+## Deep Learning y evaluación final (Act. 5 a 8)
 
-El cuaderno `notebooks/Entrenar_TP3_Colab.ipynb` prepara HRF y entrena las variantes
-sobre el conjunto de desarrollo con GPU. El ZIP que exporta incluye pesos `.pt`,
-configuración `.json`, curvas y resultados de validación. La tarea
-`pixi run act7-8-evaluar` realiza la evaluación final con esos archivos en el
-repositorio local.
-El paquete contiene los RF de 3, 6 y 10 imágenes, calibrados en validación.
-`pixi run act7-preparar-rf` verifica los archivos o los regenera usando sólo
-train y validación.
+Los modelos de Deep Learning usan la misma división por sujeto y el mismo
+preprocesamiento inicial que los modelos clásicos. Las nueve retinas de test
+se reservaron para la evaluación final. El entrenamiento de las redes se hizo
+en Colab con GPU, y la evaluación final y la interfaz se ejecutaron en CPU.
 
-Napari carga los pesos entrenados desde **Segmentar → Deep Learning (U-Net)** y
-**Clasificar → Deep Learning (CNN)**. Las secciones de **Resultados** muestran
-overlays, mapas de incertidumbre, comparación cuantitativa y predicciones en el
-pool del TP1. Las decisiones metodológicas están en
-`resultados/ACT5_A_8_METODO.md`.
+### Entrenar, importar los pesos y reproducir la evaluación
+
+1. Para reutilizar el entrenamiento, usá el ZIP de pesos de Colab de la entrega.
+   Para repetirlo, ejecutá en Colab con GPU el cuaderno
+   [Entrenar_TP3_Colab.ipynb](notebooks/Entrenar_TP3_Colab.ipynb). El ZIP que
+   exporta contiene los pesos `.pt`, las configuraciones `.json` y los
+   resultados de entrenamiento y validación.
+2. Extraé el contenido del ZIP en la raíz del repositorio, manteniendo las
+   carpetas `modelos/` y `resultados/`. Los pesos `.pt` se distribuyen en
+   el ZIP y están excluidos de Git mediante `.gitignore`.
+3. Corré `pixi run datos` para preparar HRF y `pixi run widget` para abrir
+   Napari. En `resultados/` ya están versionadas las salidas de las
+   Actividades 5 a 8, incluidos los mapas y máscaras que lee el widget.
+4. Para regenerar la evaluación y sus figuras, corré `pixi run act7-8-evaluar`
+   y esperá **Evaluación lista**. Si se interrumpe, repetí el comando con los
+   mismos pesos y configuración para reutilizar la Actividad 7 completa y las
+   pruebas de robustez ya guardadas. Los RF de 3, 6 y 10 imágenes están en
+   `modelos/`. `pixi run act7-preparar-rf` verifica esos archivos o los
+   regenera con datos de entrenamiento y validación.
+
+En Windows, si al importar `cv2` aparece un `UnicodeDecodeError` de
+`cp1252`, ejecutá `$env:PYTHONUTF8 = '1'` en PowerShell antes de lanzar
+la tarea de Pixi.
+
+### Actividad 5 · Segmentación vascular con U-Net
+
+Se entrenó una U-Net de cuatro escalas (16, 32, 64 y 128 canales), con
+convoluciones 3 × 3, BatchNorm y 482 449 parámetros. El Dataset extrae
+parches verdes de 128 × 128 px con su máscara manual y FOV. La mitad de
+los centros se toma sobre vasos. Se aplican giros y reflejos a las tres
+capas, y cambios de ganancia y desplazamiento solo a la imagen.
+
+Se usó Adam (tasa 0,001), lotes de 16, hasta 16 épocas y paciencia de 4.
+La pérdida combina BCE y Dice con pesos iguales dentro del FOV. BCE
+penaliza el error por píxel y Dice incorpora el solapamiento de la clase
+vascular, minoritaria. Se eligió la época por mínima pérdida de validación.
+Después se ajustaron el umbral y la limpieza por Dice en imágenes completas
+de validación. En inferencia, las probabilidades de parches solapados se
+promedian con una ventana de Hann modificada, de peso mínimo 0,05, para
+suavizar los empalmes.
+
+| Variante | Dice en validación | Dice de contorno | Sensibilidad del eje fino |
+|---|---:|---:|---:|
+| U-Net base | 0,809 | 0,731 | 0,501 |
+| Sin conexiones de salto | 0,797 | 0,709 | 0,482 |
+| Con aumento por degradaciones | 0,807 | 0,729 | 0,508 |
+
+La ablación anuló las conexiones de salto para medir su contribución al
+detalle espacial. La base se eligió por Dice medio, con pesos de la época
+14 y umbral 0,587, sin limpieza morfológica adicional. En **Segmentar →
+Deep Learning (U-Net)**, **Cargar pesos y segmentar** agrega la probabilidad
+como capa Image y la máscara de vasos como Labels.
+
+[Curvas de la U-Net base](resultados/act5/dl_seg_base/curvas.png) ·
+[Comparación de variantes](resultados/act5/comparacion_validacion.csv)
+
+### Actividad 6 · Clasificación diagnóstica con CNN
+
+Cada muestra es una retinografía. Se recorta el FOV y se ajusta la entrada
+a 384 × 384 px conservando el aspecto para mantener la disposición de
+la retina. Esta reducción puede perder detalles pequeños. Se comparó
+una CNN compacta entrenada desde cero con una ResNet18 preentrenada en
+ImageNet. Para ResNet18 se replica el canal verde y se usa la
+normalización de ImageNet. Se ajustaron `layer4` y la capa de salida,
+con BatchNorm en modo evaluación durante el ajuste.
+
+En los cinco folds de desarrollo, la exactitud balanceada fue
+**0,400 ± 0,149** para la CNN compacta y **0,844 ± 0,107** para ResNet18
+(media ± desvío). Se eligió ResNet18 y se reentrenaron ambas familias con
+las 36 retinas de desarrollo. En **Clasificar → Deep Learning (CNN)**,
+**Clasificar y mostrar activaciones** agrega mapas de capas tempranas e
+intermedias. En el ejemplo de `02_dr`, el canal temprano resalta contornos
+vasculares y el intermedio tiene menor resolución espacial.
+
+[Resultados por fold](resultados/act6/por_fold.csv) ·
+[Curvas de entrenamiento y validación](resultados/act6/curvas.png) ·
+[Capturas de Napari](resultados/capturas)
+
+### Actividad 7 · Comparación de ML clásico y Deep Learning
+
+Se compararon RF y U-Net base en segmentación y SVM y ResNet18 en
+clasificación, sobre las mismas nueve retinas de test. Cada métrica de
+segmentación se calculó por imagen dentro del FOV.
+
+| Segmentador | Dice | IoU | Sensibilidad | Especificidad |
+|---|---:|---:|---:|---:|
+| RF | 0,768 | 0,624 | 0,716 | 0,985 |
+| U-Net base | 0,803 | 0,672 | 0,798 | 0,980 |
+
+U-Net recuperó más eje vascular fino (0,442 frente a 0,266) y tuvo menor
+subestimación de longitud del esqueleto (−19 % frente a −29 %), con mayor
+subestimación de bifurcaciones (−38 % frente a −21 %). En la curva de
+eficiencia, con 3, 6, 10 y 28 retinas de entrenamiento, RF obtuvo Dice
+0,759 / 0,760 / 0,761 / 0,768 y U-Net 0,737 / 0,770 / 0,770 / 0,803.
+En clasificación, SVM acertó 4/9 y ResNet18 5/9. La diferencia equivale
+a una retina y se interpreta de forma descriptiva.
+
+En **Resultados → Comparación ML vs DL**, se pueden alternar los
+mapas de probabilidad, errores y entropía de ambos segmentadores sobre
+la misma retina. Verde indica verdaderos positivos, rojo falsos positivos
+y azul falsos negativos. El panel también muestra la matriz, la curva
+de eficiencia y permite exportar el CSV acumulativo.
+
+[Métricas por imagen](resultados/act7/segmentacion_por_imagen.csv) ·
+[Métricas por grupo](resultados/act7/segmentacion_por_grupo.csv) ·
+[Matrices y métricas por clase](resultados/act7/clasificacion_test.json) ·
+[Curva de eficiencia](resultados/act7/eficiencia.png)
+
+### Actividad 8 · Robustez y pool externo
+
+Cada retina de test se evaluó en versión limpia, degradada y corregida.
+Se aplicaron las mismas perturbaciones a RF, U-Net base y U-Net con
+aumento, con pesos y umbrales fijos. Se calcularon cambios pareados de
+Dice para ruido gaussiano, ruido impulsivo, artefacto periódico,
+desenfoque e iluminación no uniforme. Las correcciones del TP1
+fueron, respectivamente, variación total, mediana, filtro notch,
+Wiener y corrección de fondo con CLAHE.
+
+El desenfoque redujo el Dice en 0,170 para RF y 0,172 para U-Net base,
+frente a 0,048 para U-Net entrenada con degradaciones. Wiener recuperó
+0,122 en RF y 0,093 en U-Net base. La corrección de iluminación redujo el
+Dice de los tres modelos. La comparación considera tanto el Dice bajo
+degradación como la caída respecto de la versión limpia de cada modelo.
+
+En **Resultados → Robustez frente a degradaciones** se puede abrir la
+tabla y el gráfico de HRF y alternar máscaras sobre las versiones
+original y corregida del pool del TP1. El pool difiere de HRF en escala
+y contraste y carece de anotaciones manuales. La comparación externa
+se basa en la continuidad de los vasos y los posibles trazos espurios.
+
+[Tabla de robustez](resultados/act8/tabla_robustez.csv) ·
+[Cambios pareados](resultados/act8/cambios_pareados.csv) ·
+[Gráfico de robustez](resultados/act8/robustez.png) ·
+[Figuras y predicciones del pool](resultados/act8/pool) ·
+[Metodología](resultados/ACT5_A_8_METODO.md) ·
+[Parámetros de degradación y corrección](src/tp3/degradaciones.py)
